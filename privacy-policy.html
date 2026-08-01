@@ -12,6 +12,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
     <link rel="shortcut icon" href="assets/images/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#0d0f17">
 
     <title>Privacy Policy | Alya Interactive</title>
     
@@ -38,7 +39,10 @@
     <header class="navbar-header scrolled" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="brand-logo" id="brand-logo">
-                <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img">
+                <picture>
+                    <source srcset="assets/images/logo.webp" type="image/webp">
+                    <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img" width="300" height="300" decoding="async">
+                </picture>
                 <span class="logo-text">Alya<span class="highlight">Interactive</span></span>
             </a>
             
@@ -179,7 +183,10 @@
         <div class="footer-container">
             <div class="footer-brand">
                 <div class="brand-logo">
-                    <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img">
+                    <picture>
+                        <source srcset="assets/images/logo.webp" type="image/webp">
+                        <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img" width="300" height="300" decoding="async">
+                    </picture>
                     <span class="logo-text">Alya<span class="highlight">Interactive</span></span>
                 </div>
                 <p data-i18n="footer_tagline">Minimalist & intelligent mobile software solutions.</p>
@@ -198,7 +205,7 @@
     </footer>
 
     <!-- Custom i18n & Core JS -->
-    <script src="i18n.js"></script>
-    <script src="script.js"></script>
+    <script src="i18n.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

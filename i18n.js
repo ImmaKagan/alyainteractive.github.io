@@ -1107,7 +1107,7 @@ function setLanguage(langKey) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[langKey][key]) {
-            el.innerText = translations[langKey][key];
+            el.textContent = translations[langKey][key];
         }
     });
 
@@ -1130,7 +1130,7 @@ function setLanguage(langKey) {
     // Update current selected label
     const activeLabel = document.getElementById('current-lang-code');
     if (activeLabel) {
-        activeLabel.innerText = langKey.toUpperCase();
+        activeLabel.textContent = langKey.toUpperCase();
     }
 
     // Close language dropdown if open

@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://immakagan.github.io/alyainteractive.github.io/">
     <meta property="og:image" content="assets/images/hushguard_mockup.png">
-    
+    <meta name="theme-color" content="#0d0f17">
     <!-- Favicon / Browser Tab Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
@@ -43,7 +43,10 @@
     <header class="navbar-header" id="navbar">
         <div class="nav-container">
             <a href="#hero" class="brand-logo" id="brand-logo">
-                <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img">
+                <picture>
+                    <source srcset="assets/images/logo.webp" type="image/webp">
+                    <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img" width="300" height="300" decoding="async">
+                </picture>
                 <span class="logo-text">Alya<span class="highlight">Interactive</span></span>
             </a>
             
@@ -138,13 +141,19 @@
                 <!-- App Card 1: HushGuard -->
                 <article class="app-card" id="app-card-hushguard">
                     <div class="app-card-image">
-                        <img src="assets/images/hushguard_mockup.png" alt="HushGuard Smart Noise Masking Assistant" loading="lazy">
+                        <picture>
+                            <source srcset="assets/images/hushguard_mockup.webp" type="image/webp">
+                            <img src="assets/images/hushguard_mockup.png" alt="HushGuard Smart Noise Masking Assistant" loading="lazy" decoding="async" width="900" height="900">
+                        </picture>
                         <div class="app-badge" data-i18n="badge_sleep">Sleep & Smart Tech</div>
                     </div>
                     <div class="app-card-body">
                         <div class="app-title-row">
                             <div class="app-title-flex">
-                                <img src="assets/images/hushguard_icon.png" alt="HushGuard Icon" class="app-mini-icon" onerror="this.style.display='none';">
+                                <picture>
+                                    <source srcset="assets/images/hushguard_icon.webp" type="image/webp">
+                                    <img src="assets/images/hushguard_icon.png" alt="HushGuard Icon" class="app-mini-icon" width="200" height="200" decoding="async" onerror="this.style.display='none';">
+                                </picture>
                                 <h3 class="app-title">HushGuard</h3>
                             </div>
                             <span class="app-version">v1.20</span>
@@ -172,13 +181,19 @@
                 <!-- App Card 2: SnackTask -->
                 <article class="app-card" id="app-card-snacktask">
                     <div class="app-card-image">
-                        <img src="assets/images/snacktask_mockup.png" alt="SnackTask Gamified Task & Focus Booster" loading="lazy">
+                        <picture>
+                            <source srcset="assets/images/snacktask_mockup.webp" type="image/webp">
+                            <img src="assets/images/snacktask_mockup.png" alt="SnackTask Gamified Task & Focus Booster" loading="lazy" decoding="async" width="900" height="900">
+                        </picture>
                         <div class="app-badge accent-green" data-i18n="badge_prod">Productivity & Game</div>
                     </div>
                     <div class="app-card-body">
                         <div class="app-title-row">
                             <div class="app-title-flex">
-                                <img src="assets/images/snacktask_icon.png" alt="SnackTask Icon" class="app-mini-icon" onerror="this.style.display='none';">
+                                <picture>
+                                    <source srcset="assets/images/snacktask_icon.webp" type="image/webp">
+                                    <img src="assets/images/snacktask_icon.png" alt="SnackTask Icon" class="app-mini-icon" width="171" height="200" decoding="async" onerror="this.style.display='none';">
+                                </picture>
                                 <h3 class="app-title">SnackTask</h3>
                             </div>
                             <span class="app-version">v1.0</span>
@@ -315,7 +330,10 @@
         <div class="footer-container">
             <div class="footer-brand">
                 <div class="brand-logo">
-                    <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img">
+                    <picture>
+                        <source srcset="assets/images/logo.webp" type="image/webp">
+                        <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img" width="300" height="300" decoding="async">
+                    </picture>
                     <span class="logo-text">Alya<span class="highlight">Interactive</span></span>
                 </div>
                 <p data-i18n="footer_tagline">Minimalist & intelligent mobile software solutions.</p>
@@ -345,7 +363,10 @@
             
             <div id="modal-hushguard" class="modal-app-details" style="display: none;">
                 <div class="modal-header">
-                    <img src="assets/images/hushguard_mockup.png" alt="HushGuard Screenshot" class="modal-img">
+                    <picture>
+                        <source srcset="assets/images/hushguard_mockup.webp" type="image/webp">
+                        <img src="assets/images/hushguard_mockup.png" alt="HushGuard Screenshot" class="modal-img" width="900" height="900" loading="lazy" decoding="async">
+                    </picture>
                     <div>
                         <span class="modal-tag" data-i18n="badge_sleep">Sleep & Smart Tech</span>
                         <h2>HushGuard</h2>
@@ -373,7 +394,10 @@
 
             <div id="modal-snacktask" class="modal-app-details" style="display: none;">
                 <div class="modal-header">
-                    <img src="assets/images/snacktask_mockup.png" alt="SnackTask Screenshot" class="modal-img">
+                    <picture>
+                        <source srcset="assets/images/snacktask_mockup.webp" type="image/webp">
+                        <img src="assets/images/snacktask_mockup.png" alt="SnackTask Screenshot" class="modal-img" width="900" height="900" loading="lazy" decoding="async">
+                    </picture>
                     <div>
                         <span class="modal-tag" data-i18n="badge_prod">Productivity & Game</span>
                         <h2>SnackTask</h2>
@@ -402,7 +426,7 @@
     </div>
 
     <!-- Custom i18n & Core JS -->
-    <script src="i18n.js"></script>
-    <script src="script.js"></script>
+    <script src="i18n.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
