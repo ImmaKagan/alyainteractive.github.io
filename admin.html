@@ -527,16 +527,16 @@
                 Değişikliklerin hiçbir kod/git işlemi yapmadan <strong>saniyeler içinde tüm ziyaretçilerde</strong> anında görünmesi için GitHub Token'ınızı bir kez aşağıya kaydedin. Token yalnızca kendi tarayıcınızda (<code>localStorage</code>) saklanır, asla siteye yüklenmez.
             </p>
             <div class="token-row">
-                <input type="password" id="gh-token-input" placeholder="github_pat_... (Fine-grained token)">
+                <input type="password" id="gh-token-input" placeholder="ghp_... veya github_pat_...">
                 <button type="button" class="btn-ice" id="btn-save-token">
-                    <i class="fa-solid fa-key"></i> Token'ı Bağla
+                    <i class="fa-solid fa-key"></i> Token'ı Bağla &amp; Test Et
                 </button>
                 <button type="button" class="btn-ghost-dark" id="btn-clear-token">
                     Bağlantıyı Kes
                 </button>
             </div>
             <p class="token-hint">
-                Token oluşturmak için: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Tokens</a> → Repository: <strong>alyainteractive.github.io</strong> → Permissions: <strong>Contents (Read &amp; Write)</strong> + <strong>Actions (Read &amp; Write)</strong>.
+                <strong>En kolay yol (Önerilen):</strong> <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=AlyaAdmin" target="_blank" rel="noopener">Buraya tıklayıp Classic Token oluşturun</a> (<code>repo</code> ve <code>workflow</code> otomatik seçili gelir, en alttan <strong>Generate token</strong> deyin ve yapıştırın).
             </p>
         </section>
     </main>
@@ -749,6 +749,7 @@
                     body: JSON.stringify({
                         message: 'chore(admin): update featured apps and site settings',
                         content: contentB64,
+                        branch: 'main',
                         sha
                     })
                 });
@@ -772,15 +773,35 @@
                 setToast('Slotların yeri değiştirildi. Yayınlamak için Kaydet butonuna basın.');
             });
 
-            document.getElementById('btn-save-token').addEventListener('click', () => {
+            document.getElementById('btn-save-token').addEventListener('click', async () => {
                 const val = tokenInput.value.trim();
                 if (!val || val.startsWith('••••')) {
                     setToast('Lütfen geçerli bir GitHub token girin.', 'err');
                     return;
                 }
-                localStorage.setItem(TOKEN_KEY, val);
-                updateConnectionBadge();
-                setToast('GitHub canlı yayın bağlantısı kaydedildi!', 'ok');
+                setToast('Token yetkileri GitHub üzerinde test ediliyor...');
+                try {
+                    const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+                        headers: {
+                            Authorization: `Bearer ${val}`,
+                            Accept: 'application/vnd.github+json'
+                        }
+                    });
+                    if (!res.ok) {
+                        const err = await res.json().catch(() => ({}));
+                        throw new Error(err.message || `HTTP ${res.status}`);
+                    }
+                    const repo = await res.json();
+                    if (!repo.permissions || !repo.permissions.push) {
+                        setToast('Bu token repo için yazma (push) yetkisine sahip değil! Lütfen yukarıdaki Classic Token linkiyle "repo" yetkili yeni token oluşturun.', 'err');
+                        return;
+                    }
+                    localStorage.setItem(TOKEN_KEY, val);
+                    updateConnectionBadge();
+                    setToast('Token doğrulandı ve yazma yetkisi aktif! Artık canlı yayınlayabilirsiniz.', 'ok');
+                } catch (err) {
+                    setToast(`Token doğrulanamadı: ${err.message}`, 'err');
+                }
             });
 
             document.getElementById('btn-clear-token').addEventListener('click', () => {
