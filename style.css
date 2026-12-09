@@ -896,18 +896,18 @@ button {
 }
 
 /* ==========================================================================
-   Apps Portfolio Grid & Editorial Product Cards
+   Apps Portfolio Grid & Compact Scannable Editorial Product Cards
    ========================================================================== */
 .apps-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
 }
 
 .app-card {
     background: var(--bg-paper);
     border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -924,16 +924,16 @@ button {
 .app-card-image {
     position: relative;
     background: var(--bg-oat);
-    padding: 20px 20px 0;
+    padding: 14px 14px 0;
     overflow: hidden;
     border-bottom: 1px solid var(--border-hairline);
 }
 
 .app-card-image picture {
     display: block;
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     overflow: hidden;
-    aspect-ratio: 16 / 11;
+    height: 195px;
     background: var(--bg-ink);
 }
 
@@ -949,15 +949,15 @@ button {
 .auto-mockup-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 11;
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    height: 195px;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     overflow: hidden;
     background: radial-gradient(circle at 75% 20%, rgba(125, 200, 250, 0.34), transparent 55%),
                 linear-gradient(145deg, #0D1B2E 0%, #162E4D 55%, #1E446E 100%);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 22px 24px 0;
+    padding: 16px 16px 0;
 }
 
 .auto-mockup-stage::before {
@@ -1025,28 +1025,28 @@ button {
 
 .app-badge {
     position: absolute;
-    top: 32px;
-    left: 32px;
+    top: 22px;
+    left: 22px;
     z-index: 3;
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: var(--radius-pill);
     background: rgba(246, 250, 253, 0.94);
     backdrop-filter: blur(8px);
     color: var(--text-primary);
     border: 1px solid rgba(13, 23, 38, 0.1);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 500;
     letter-spacing: 0.03em;
 }
 
 .app-badge.accent-green {
-    background: rgba(250, 249, 245, 0.94);
+    background: rgba(246, 250, 253, 0.94);
     color: var(--accent-sage);
 }
 
 .app-card-body {
-    padding: 28px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -1056,84 +1056,96 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 6px;
 }
 
 .app-title-flex {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
 }
 
 .app-mini-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     object-fit: cover;
     border: 1px solid var(--border-hairline);
+    flex-shrink: 0;
 }
 
 .app-title {
     font-family: var(--font-serif);
-    font-size: 1.65rem;
+    font-size: 1.32rem;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: var(--text-primary);
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .app-version {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    padding: 4px 10px;
+    font-size: 0.68rem;
+    padding: 3px 8px;
     border-radius: var(--radius-pill);
     background: var(--bg-oat);
     border: 1px solid var(--border-hairline);
     color: var(--text-secondary);
+    flex-shrink: 0;
 }
 
 .app-tagline {
-    font-size: 0.94rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--accent-clay-dark);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    line-height: 1.4;
 }
 
 .app-summary {
-    font-size: 0.94rem;
-    line-height: 1.68;
+    font-size: 0.86rem;
+    line-height: 1.58;
     color: var(--text-secondary);
-    margin-bottom: 22px;
+    margin-bottom: 16px;
     flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .app-features-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
+    gap: 6px;
+    margin-bottom: 16px;
 }
 
 .app-features-chips > span {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
+    gap: 5px;
+    padding: 4px 9px;
     border-radius: var(--radius-xs);
     background: var(--bg-oat);
     border: 1px solid var(--border-hairline);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 500;
     color: var(--text-secondary);
 }
 
 .app-features-chips > span i {
     color: var(--accent-clay-dark);
-    font-size: 0.74rem;
+    font-size: 0.7rem;
 }
 
 .app-card-actions {
-    padding-top: 18px;
+    padding-top: 14px;
     border-top: 1px solid var(--border-hairline);
 }
 
@@ -1142,12 +1154,12 @@ button {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 10px 14px;
     border-radius: var(--radius-sm);
     background: var(--bg-canvas);
     border: 1px solid var(--border-strong);
     color: var(--text-primary);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
     transition: var(--transition);
@@ -1231,6 +1243,118 @@ button {
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: var(--text-on-ink);
     white-space: nowrap;
+}
+
+/* Brand Story Editorial Manifesto Band */
+.brand-story-band {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
+    padding: 40px 44px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 40px;
+    align-items: center;
+    box-shadow: var(--shadow-subtle);
+}
+
+.brand-story-copy h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.brand-story-copy p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.brand-story-copy p:last-child {
+    margin-bottom: 0;
+}
+
+.brand-story-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.story-fact-card {
+    background: var(--bg-oat);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.story-fact-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-clay-dark);
+}
+
+.story-fact-value {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.story-fact-sub {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* Footer Social Pill */
+.footer-social-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.footer-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.footer-social-pill i {
+    color: var(--accent-clay-dark);
+    font-size: 0.92rem;
+}
+
+.footer-social-pill:hover {
+    background: var(--bg-ink);
+    border-color: var(--bg-ink);
+    color: var(--text-on-ink);
+    transform: translateY(-1px);
+}
+
+.footer-social-pill:hover i {
+    color: var(--accent-clay);
 }
 
 /* ==========================================================================
@@ -2011,6 +2135,16 @@ button {
 @media (max-width: 1024px) {
     .showcase-grid {
         grid-template-columns: 1fr;
+    }
+
+    .apps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .brand-story-band {
+        grid-template-columns: 1fr;
+        padding: 32px 28px;
+        gap: 28px;
     }
 
     .pillars-grid {

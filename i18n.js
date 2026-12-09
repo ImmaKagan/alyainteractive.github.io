@@ -49,6 +49,21 @@ const translations = {
         p3_desc: "Engineered with Flutter for 60 FPS smooth animations and battery-friendly execution.",
         p4_title: "Privacy First",
         p4_desc: "User data integrity is paramount. Local on-device processing guarantees privacy.",
+        story_title: "Built for real everyday moments, without digital noise.",
+        story_p1: "Alya Interactive is an independent mobile product studio founded on a simple conviction: the apps people rely on every day should feel calm, fast, and genuinely useful. Rather than chasing bloated feature lists, we design focused software that solves concrete problems with clarity.",
+        story_p2: "From protecting a baby's sleep in real time with HushGuard and turning daily focus into rewarding sprints with SnackTask, to reimagining personal style through AI in Weari AI and crafting playful physics puzzles in Cut-a-Boo!, every product shares the same DNA: clean engineering, native-grade polish, and respect for user privacy.",
+        fact1_label: "IDENTITY",
+        fact1_val: "Independent Studio",
+        fact1_sub: "Design, engineering, and product craft under one roof.",
+        fact2_label: "PLATFORMS",
+        fact2_val: "iOS & Android",
+        fact2_sub: "Published globally on Apple App Store & Google Play.",
+        fact3_label: "APPROACH",
+        fact3_val: "Human-Centered AI",
+        fact3_sub: "Practical intelligence that stays quiet until you need it.",
+        fact4_label: "PROMISE",
+        fact4_val: "On-Device Privacy",
+        fact4_sub: "Minimal permissions and zero sale of personal data.",
         contact_tag: "GET IN TOUCH",
         contact_title: "Have Questions or Ideas?",
         contact_sub: "We are eager to hear feedback, answer inquiries, or explore partnership opportunities.",
@@ -158,6 +173,21 @@ const translations = {
         p3_desc: "Flutter ile 60 FPS akıcı ve batarya dostu mobil mimari.",
         p4_title: "Gizlilik Odaklı",
         p4_desc: "Cihaz içi işleme ile kullanıcı verilerinin maksimum güvenliği.",
+        story_title: "Dijital kalabalıktan uzak, gerçek günlük ihtiyaçlar için tasarlandı.",
+        story_p1: "Alya Interactive, insanların her gün güvendiği mobil uygulamaların sade, hızlı ve gerçekten işe yarar olması gerektiği inancıyla kurulmuş bağımsız bir mobil ürün stüdyosudur. Karmaşık özellik yığınları yerine, somut bir problemi netlik ve özenle çözen ürünler geliştiriyoruz.",
+        story_p2: "HushGuard ile bebeklerin uykusunu gerçek zamanlı koruyan akıllı ses teknolojisinden, SnackTask ile odaklanmayı keyifli bir alışkanlığa dönüştüren oyunlaştırmaya; Weari AI ile yapay zeka destekli sanal kombin deneyiminden Cut-a-Boo! ile yaratıcı fizik bulmacalarına kadar her ürünümüz aynı DNA'yı taşır: temiz mühendislik, rafine tasarım ve kullanıcı gizliliğine saygı.",
+        fact1_label: "KİMLİK",
+        fact1_val: "Bağımsız Stüdyo",
+        fact1_sub: "Tasarım, mühendislik ve ürün vizyonu tek çatı altında.",
+        fact2_label: "PLATFORMLAR",
+        fact2_val: "iOS & Android",
+        fact2_sub: "Apple App Store ve Google Play'de global yayın.",
+        fact3_label: "YAKLAŞIM",
+        fact3_val: "İnsan Odaklı Yapay Zeka",
+        fact3_sub: "İhtiyaç duyduğunuz anda devreye giren pratik akıllı çözümler.",
+        fact4_label: "SÖZÜMÜZ",
+        fact4_val: "Cihaz İçi Gizlilik",
+        fact4_sub: "Minimum izin ve kişisel verilerin asla satılmaması.",
         contact_tag: "İLETİŞİM",
         contact_title: "Sorularınız mı Var?",
         contact_sub: "Geri bildirimlerinizi dinlemekten ve iş birliği yapmaktan memnuniyet duyarız.",
@@ -1103,11 +1133,12 @@ function setLanguage(langKey) {
     localStorage.setItem('alya_lang', langKey);
     document.documentElement.lang = langKey;
 
-    // Translate all elements with data-i18n
+    // Translate all elements with data-i18n (fallback to English if key not yet translated)
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (translations[langKey][key]) {
-            el.textContent = translations[langKey][key];
+        const val = translations[langKey][key] || translations.en[key];
+        if (val) {
+            el.textContent = val;
         }
     });
 
