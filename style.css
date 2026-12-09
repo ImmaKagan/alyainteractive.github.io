@@ -1,40 +1,40 @@
 /* ==========================================================================
-   Alya Interactive — Editorial Warm Design System
-   Inspired by Claude's calm, warm-paper editorial design language
+   Alya Interactive — Glacier Ice-Blue Editorial Design System
+   Inspired by Claude's calm editorial layout, tailored to Alya's Ice-Blue identity
    ========================================================================== */
 
 :root {
-    /* Warm Paper & Ink Palette */
-    --bg-canvas: #FAF9F5;
-    --bg-oat: #F3F1EA;
-    --bg-oat-hover: #EAE6DC;
+    /* Glacier Paper & Deep Arctic Ink Palette */
+    --bg-canvas: #F6FAFD;
+    --bg-oat: #EBF3F9;
+    --bg-oat-hover: #DFECF6;
     --bg-paper: #FFFFFF;
-    --bg-ink: #141413;
-    --bg-ink-soft: #1E1D1B;
-    --bg-ink-hover: #2A2926;
+    --bg-ink: #0D1726;
+    --bg-ink-soft: #162338;
+    --bg-ink-hover: #1D2E47;
 
-    /* Signature Warm Showcase Tones */
-    --clay-canvas: #E6C7B5;
-    --clay-canvas-deep: #DCB7A2;
-    --accent-clay: #D97757;
-    --accent-clay-dark: #C25E3E;
-    --accent-clay-soft: rgba(217, 119, 87, 0.12);
-    --accent-sage: #5E7D6F;
-    --accent-sage-soft: rgba(94, 125, 111, 0.12);
-    --accent-slate: #6484A8;
-    --accent-slate-soft: rgba(100, 132, 168, 0.14);
+    /* Signature Alya Ice-Blue & Frost Tones */
+    --clay-canvas: #CBE3F4;
+    --clay-canvas-deep: #B2D5EE;
+    --accent-clay: #3898EC;
+    --accent-clay-dark: #1D6FA8;
+    --accent-clay-soft: rgba(56, 152, 236, 0.12);
+    --accent-sage: #2A7B88;
+    --accent-sage-soft: rgba(42, 123, 136, 0.12);
+    --accent-slate: #2B6EA6;
+    --accent-slate-soft: rgba(43, 110, 166, 0.14);
 
     /* Borders & Dividers */
-    --border-hairline: #E6E3DA;
-    --border-strong: #D4CFC3;
+    --border-hairline: #DCE8F2;
+    --border-strong: #C2D7E8;
     --border-dark: rgba(255, 255, 255, 0.12);
 
     /* Text Hierarchy */
-    --text-primary: #141413;
-    --text-secondary: #5A5852;
-    --text-muted: #868279;
-    --text-on-ink: #FAF9F5;
-    --text-on-ink-muted: #A9A59D;
+    --text-primary: #0D1726;
+    --text-secondary: #47586E;
+    --text-muted: #76889E;
+    --text-on-ink: #F6FAFD;
+    --text-on-ink-muted: #9BB0C7;
 
     /* Typography */
     --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -123,7 +123,7 @@ button {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(250, 249, 245, 0.92);
+    background: rgba(246, 250, 253, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-hairline);
@@ -131,8 +131,8 @@ button {
 }
 
 .navbar-header.scrolled {
-    background: rgba(250, 249, 245, 0.97);
-    box-shadow: 0 4px 20px rgba(20, 20, 19, 0.03);
+    background: rgba(246, 250, 253, 0.97);
+    box-shadow: 0 4px 20px rgba(13, 23, 38, 0.04);
 }
 
 .nav-container {
@@ -537,14 +537,14 @@ button {
     flex-wrap: wrap;
 }
 
-/* Editorial Studio Showcase Stage (Signature Claude-style Clay Frame) */
+/* Editorial Studio Showcase Stage (Signature Alya Glacier Ice-Blue Frame) */
 .studio-showcase {
     position: relative;
-    background: linear-gradient(145deg, #E8CBB9 0%, #DFBDA8 100%);
+    background: linear-gradient(145deg, #D3E9F8 0%, #B8DAF2 55%, #C9E3F6 100%);
     border-radius: var(--radius-xl);
     padding: 36px;
     overflow: hidden;
-    border: 1px solid rgba(180, 130, 102, 0.25);
+    border: 1px solid rgba(56, 152, 236, 0.24);
     box-shadow: var(--shadow-card);
 }
 
@@ -719,8 +719,8 @@ button {
 }
 
 .proof-card.featured-slate {
-    background: linear-gradient(160deg, #5F85AE 0%, #4E729B 100%);
-    border-color: rgba(78, 114, 155, 0.4);
+    background: linear-gradient(160deg, #1E5B8C 0%, #143F66 100%);
+    border-color: rgba(30, 91, 140, 0.45);
     color: #FFFFFF;
 }
 
@@ -924,7 +924,7 @@ button {
 .app-card-image {
     position: relative;
     background: var(--bg-oat);
-    padding: 22px 22px 0;
+    padding: 20px 20px 0;
     overflow: hidden;
     border-bottom: 1px solid var(--border-hairline);
 }
@@ -945,20 +945,95 @@ button {
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.app-card:hover .app-card-image img {
-    transform: scale(1.03);
+/* Auto-Generated Studio Mockup Stage for newly synced store apps */
+.auto-mockup-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 75% 20%, rgba(125, 200, 250, 0.34), transparent 55%),
+                linear-gradient(145deg, #0D1B2E 0%, #162E4D 55%, #1E446E 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 22px 24px 0;
+}
+
+.auto-mockup-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+}
+
+.auto-mockup-stage.theme-game {
+    background: radial-gradient(circle at 25% 20%, rgba(96, 195, 255, 0.32), transparent 55%),
+                linear-gradient(145deg, #102038 0%, #1B3B62 60%, #245382 100%);
+}
+
+.auto-mockup-phones {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    height: 100%;
+    width: 100%;
+}
+
+.mockup-phone-frame {
+    position: relative;
+    height: 94%;
+    aspect-ratio: 9 / 19.2;
+    background: #0B0F17;
+    border-radius: 22px 22px 0 0;
+    padding: 6px 6px 0;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-bottom: none;
+    box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+}
+
+.mockup-phone-frame.secondary {
+    height: 82%;
+    opacity: 0.88;
+    transform: translateY(8px);
+}
+
+.app-card:hover .mockup-phone-frame.primary {
+    transform: translateY(-4px);
+}
+
+.app-card:hover .mockup-phone-frame.secondary {
+    transform: translateY(2px);
+}
+
+.mockup-phone-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px 16px 0 0;
+    display: block;
 }
 
 .app-badge {
     position: absolute;
-    top: 34px;
-    left: 34px;
+    top: 32px;
+    left: 32px;
+    z-index: 3;
     padding: 5px 12px;
     border-radius: var(--radius-pill);
-    background: rgba(250, 249, 245, 0.94);
+    background: rgba(246, 250, 253, 0.94);
     backdrop-filter: blur(8px);
     color: var(--text-primary);
-    border: 1px solid rgba(20, 20, 19, 0.1);
+    border: 1px solid rgba(13, 23, 38, 0.1);
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 500;
@@ -1652,7 +1727,7 @@ button {
 .modal-content {
     position: relative;
     width: 100%;
-    max-width: 680px;
+    max-width: 780px;
     max-height: 90vh;
     overflow-y: auto;
     background: var(--bg-canvas);
@@ -1701,11 +1776,12 @@ button {
 }
 
 .modal-img {
-    width: 112px;
-    height: 112px;
-    border-radius: var(--radius-md);
+    width: 84px;
+    height: 84px;
+    border-radius: 20px;
     object-fit: cover;
     border: 1px solid var(--border-hairline);
+    box-shadow: 0 6px 18px rgba(13, 23, 38, 0.1);
     flex-shrink: 0;
 }
 
@@ -1734,24 +1810,128 @@ button {
     margin-top: 4px;
 }
 
+/* App Store-Style Screenshot Preview Carousel */
+.modal-preview-section {
+    margin-bottom: 26px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.modal-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.modal-preview-title {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.modal-preview-arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-arrow-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-paper);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: var(--transition);
+}
+
+.preview-arrow-btn:hover {
+    background: var(--bg-ink);
+    border-color: var(--bg-ink);
+    color: var(--text-on-ink);
+}
+
 .modal-screenshots {
     display: flex;
-    gap: 12px;
+    gap: 14px;
     overflow-x: auto;
-    padding-bottom: 10px;
-    margin-bottom: 22px;
+    padding: 4px 2px 12px;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-screenshots::-webkit-scrollbar {
+    height: 6px;
+}
+
+.modal-screenshots::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 3px;
+}
+
+.modal-shot-card {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-ink);
+    box-shadow: 0 8px 24px rgba(13, 23, 38, 0.12);
+    cursor: zoom-in;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.modal-shot-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(13, 23, 38, 0.18);
 }
 
 .modal-shot-img {
-    height: 220px;
+    height: 340px;
     width: auto;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-hairline);
-    object-fit: cover;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-    background: var(--bg-oat);
+    max-width: 240px;
+    object-fit: contain;
+    display: block;
+    background: #0D1726;
+}
+
+/* Fullscreen Screenshot Lightbox */
+.shot-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 15, 25, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    cursor: zoom-out;
+}
+
+.shot-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.shot-lightbox img {
+    max-height: 88vh;
+    max-width: 92vw;
+    border-radius: 22px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .modal-body-text h4 {
