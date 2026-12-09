@@ -90,12 +90,15 @@
                 <div class="policy-header">
                     <span class="section-tag" data-i18n="pol_tag">LEGAL & PRIVACY DISCLOSURE</span>
                     <h1 data-i18n="pol_title">Privacy Policy</h1>
-                    <p class="policy-meta">Effective Date: July 21, 2026 | Last Updated: July 2026</p>
+                    <p class="policy-meta" id="policy-meta-dates">Effective Date: July 21, 2026 | Last Updated: July 2026</p>
                 </div>
 
                 <div class="policy-content">
                     <p data-i18n="pol_intro_1">
-                        This Privacy Policy applies to all mobile software applications, games, and digital services developed and published by Alya Interactive ('we', 'us', 'our'), including but not limited to HushGuard, SnackTask, and cut-a-boo!.
+                        This Privacy Policy applies to all mobile software applications, games, and digital services developed and published by Alya Interactive ('we', 'us', 'our'), including but not limited to HushGuard, SnackTask, Weari AI: Virtual Try-On, and Cut-a-Boo!.
+                    </p>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">
+                        Covered active catalog: <strong id="policy-app-names" style="color: var(--text-primary);">HushGuard, SnackTask, Weari AI: Virtual Try-On, and Cut-a-Boo!</strong>
                     </p>
                     <p data-i18n="pol_intro_2">
                         By downloading, installing, or using any of our applications, you agree to the collection and use of information in accordance with this Privacy Policy.
@@ -110,6 +113,7 @@
 
                     <h2 data-i18n="pol_sec2_title">2. Information Collection and Use by Product</h2>
 
+                    <div id="dynamic-policy-products">
                     <h3 data-i18n="pol_hg_title">A. HushGuard (Smart Noise Masking & Baby Sleep Assistant)</h3>
                     <ul>
                         <li data-i18n="pol_hg_1">Microphone & Audio Processing: HushGuard requires microphone access to monitor real-time ambient noise decibels. All audio analysis is performed strictly locally on your device. We do NOT record, store, transmit, or stream your continuous microphone audio to external servers.</li>
@@ -127,6 +131,7 @@
                     <ul>
                         <li data-i18n="pol_cab_1">Gameplay Progress & Analytics: Game level progression, item unlocks, and interaction events may be processed via Unity Engine telemetry and Firebase to optimize level difficulty and user experience.</li>
                     </ul>
+                    </div>
 
                     <h2 data-i18n="pol_sec3_title">3. Third-Party SDKs and Services</h2>
                     <p data-i18n="pol_sec3_desc">
@@ -211,8 +216,10 @@
         </div>
     </footer>
 
-    <!-- Custom i18n & Core JS -->
+    <!-- Auto-Synced Catalog Data, i18n & Core JS -->
+    <script src="data/apps-data.js" defer></script>
     <script src="i18n.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="catalog.js" defer></script>
 </body>
 </html>

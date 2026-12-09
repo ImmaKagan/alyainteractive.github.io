@@ -1,0 +1,37 @@
+name: Sync App Store & Google Play Portfolio
+
+on:
+  schedule:
+    # Run automatically every day at 06:00 UTC (09:00 TR)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync apps, screenshots, and privacy policy from stores
+        run: node scripts/sync-stores.mjs
+
+      - name: Commit and push updates if any new app or update was detected
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Alya Store Sync Bot"
+            git config user.email "actions@github.com"
+            git add data/ assets/store/
+            git commit -m "chore(store-sync): update app portfolio and privacy policy"
+            git push
+          else
+            echo "No store updates detected."
+          fi

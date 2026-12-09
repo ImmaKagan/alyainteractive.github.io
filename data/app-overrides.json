@@ -1,0 +1,84 @@
+{
+  "developer": {
+    "studioName": "Alya Interactive",
+    "appleArtistId": "6789162958",
+    "appleCountries": ["tr", "us"],
+    "googlePlayDeveloperId": "AlyaInteractive"
+  },
+  "overrides": {
+    "hushguard": {
+      "matchIds": ["com.hushguard.app", "6789162955"],
+      "categoryKey": "sleep",
+      "categoryLabel": "Sleep & Smart Tech",
+      "categoryBadgeClass": "",
+      "i18nPrefix": "hushguard",
+      "tagline": "Smart Noise Masking & Baby Sleep Assistant",
+      "summary": "An intelligent assistant that detects sudden ambient sound changes in real-time and triggers soothing lullabies & white noise to protect your baby's sleep.",
+      "icon": "assets/images/hushguard_icon.png",
+      "cover": "assets/images/hushguard_mockup.png",
+      "chips": [
+        { "icon": "fa-solid fa-wave-square", "label": "Noise Metering", "i18n": "chip_noise" },
+        { "icon": "fa-solid fa-moon", "label": "Auto Masking", "i18n": "chip_masking" },
+        { "icon": "fa-solid fa-chart-line", "label": "Sleep Analytics", "i18n": "chip_analytics" }
+      ],
+      "features": [
+        { "text": "Ambient Noise Monitoring: Real-time high-precision decibel and noise level detection.", "i18n": "hg_feat_1" },
+        { "text": "Automated Sound Trigger: Instantly plays soothing white noise or lullabies when disturbance or crying is detected.", "i18n": "hg_feat_2" },
+        { "text": "Rich Audio Library: Ocean waves, rain soundscapes, white noise, and custom lullabies.", "i18n": "hg_feat_3" },
+        { "text": "Background Efficiency: Continues monitoring seamlessly with minimal battery footprint even with screen off.", "i18n": "hg_feat_4" }
+      ],
+      "privacy": {
+        "title": "HushGuard (Smart Noise Masking & Baby Sleep Assistant)",
+        "i18nTitle": "pol_hg_title",
+        "bullets": [
+          { "text": "Microphone & Audio Processing: HushGuard requires microphone access to monitor real-time ambient noise decibels. All audio analysis is performed strictly locally on your device. We do NOT record, store, transmit, or stream your continuous microphone audio to external servers.", "i18n": "pol_hg_1" },
+          { "text": "Custom Voice Recordings: If you record a soothing voice track within the app, the audio file is saved exclusively in your device's local storage.", "i18n": "pol_hg_2" },
+          { "text": "Smart Radio Feature: When using parent-child device pairing, an anonymous room code is generated. Only calculated decibel levels and disturbance status are transmitted via Google Firebase Realtime Database. Raw audio is never transmitted across devices.", "i18n": "pol_hg_3" }
+        ]
+      }
+    },
+    "snacktask": {
+      "matchIds": ["com.alyainteractive.snacktask", "6790440627"],
+      "categoryKey": "productivity",
+      "categoryLabel": "Productivity & Game",
+      "categoryBadgeClass": "accent-green",
+      "i18nPrefix": "snacktask",
+      "tagline": "Focus & Level Up: Gamified Productivity Assistant",
+      "summary": "Transform daily tasks and focus sprints into engaging micro-missions, earn experience points, unlock achievement badges, and level up daily productivity.",
+      "icon": "assets/images/snacktask_icon.png",
+      "cover": "assets/images/snacktask_mockup.png",
+      "chips": [
+        { "icon": "fa-solid fa-gamepad", "label": "Gamified XP", "i18n": "chip_xp" },
+        { "icon": "fa-solid fa-stopwatch", "label": "Focus Timer", "i18n": "chip_timer" },
+        { "icon": "fa-solid fa-trophy", "label": "Badges", "i18n": "chip_badges" }
+      ],
+      "features": [
+        { "text": "Gamified Task Engine: Earn XP points, level up, and build productivity streaks as you complete daily goals.", "i18n": "st_feat_1" },
+        { "text": "Pomodoro Focus Sprints: Manage your deep work sessions with customizable focus timers.", "i18n": "st_feat_2" },
+        { "text": "Snack & Badge System: Unlock fun badges, avatars, and rewards for milestone accomplishments.", "i18n": "st_feat_3" },
+        { "text": "Clean & Lightning Fast: Zero friction, minimalist layout focused purely on your goals.", "i18n": "st_feat_4" }
+      ],
+      "privacy": {
+        "title": "SnackTask (Focus & Gamified Task Assistant)",
+        "i18nTitle": "pol_st_title",
+        "bullets": [
+          { "text": "Local Task & Gamification Data: Your task descriptions, focus session logs, experience points (XP), and earned achievement badges are stored locally on your device storage. We do not inspect, upload, or index your personal to-do list items or task titles on cloud servers.", "i18n": "pol_st_1" },
+          { "text": "Anonymized Usage Metrics: Non-identifying operational analytics may be logged via standard framework SDKs to diagnose crash logs and improve gamification balancing.", "i18n": "pol_st_2" }
+        ]
+      }
+    },
+    "cut-a-boo": {
+      "matchIds": ["com.AlyaInteraction.Cutaboo"],
+      "categoryKey": "game",
+      "categoryLabel": "Mobile Game",
+      "categoryBadgeClass": "",
+      "privacy": {
+        "title": "cut-a-boo! & Mobile Games",
+        "i18nTitle": "pol_cab_title",
+        "bullets": [
+          { "text": "Gameplay Progress & Analytics: Game level progression, item unlocks, and interaction events may be processed via Unity Engine telemetry and Firebase to optimize level difficulty and user experience.", "i18n": "pol_cab_1" }
+        ]
+      }
+    }
+  }
+}

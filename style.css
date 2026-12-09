@@ -1734,6 +1734,26 @@ button {
     margin-top: 4px;
 }
 
+.modal-screenshots {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    scroll-snap-type: x mandatory;
+}
+
+.modal-shot-img {
+    height: 220px;
+    width: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+    object-fit: cover;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    background: var(--bg-oat);
+}
+
 .modal-body-text h4 {
     font-family: var(--font-mono);
     font-size: 0.76rem;

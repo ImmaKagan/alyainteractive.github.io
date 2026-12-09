@@ -227,73 +227,14 @@
     <div class="modal-backdrop" id="app-modal" onclick="closeModalOnBackdrop(event)">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal()" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
-            
-            <div id="modal-hushguard" class="modal-app-details" style="display: none;">
-                <div class="modal-header">
-                    <picture>
-                        <source srcset="assets/images/hushguard_mockup.webp" type="image/webp">
-                        <img src="assets/images/hushguard_mockup.png" alt="HushGuard Screenshot" class="modal-img" width="900" height="900" loading="lazy" decoding="async">
-                    </picture>
-                    <div>
-                        <span class="modal-tag" data-i18n="badge_sleep">Sleep & Smart Tech</span>
-                        <h2>HushGuard</h2>
-                        <p class="modal-sub" data-i18n="hushguard_tagline">Smart Noise Masking & Baby Sleep Assistant</p>
-                    </div>
-                </div>
-                <div class="modal-body-text">
-                    <h4 data-i18n="modal_key_features">Key Features</h4>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="hg_feat_1">Ambient Noise Monitoring: Real-time high-precision decibel and noise level detection.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="hg_feat_2">Automated Sound Trigger: Instantly plays soothing white noise or lullabies when disturbance or crying is detected.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="hg_feat_3">Rich Audio Library: Ocean waves, rain soundscapes, white noise, and custom lullabies.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="hg_feat_4">Background Efficiency: Continues monitoring seamlessly with minimal battery footprint even with screen off.</span></li>
-                    </ul>
-                    <div class="modal-store-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.hushguard.app" target="_blank" rel="noopener" class="btn-store active-store">
-                            <i class="fa-brands fa-google-play"></i> Google Play Store
-                        </a>
-                        <a href="#" class="btn-store disabled" onclick="alert('App Store download link will be live soon!')">
-                            <i class="fa-brands fa-apple"></i> <span data-i18n="btn_appstore_soon">App Store (Coming Soon)</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div id="modal-snacktask" class="modal-app-details" style="display: none;">
-                <div class="modal-header">
-                    <picture>
-                        <source srcset="assets/images/snacktask_mockup.webp" type="image/webp">
-                        <img src="assets/images/snacktask_mockup.png" alt="SnackTask Screenshot" class="modal-img" width="900" height="900" loading="lazy" decoding="async">
-                    </picture>
-                    <div>
-                        <span class="modal-tag" data-i18n="badge_prod">Productivity & Game</span>
-                        <h2>SnackTask</h2>
-                        <p class="modal-sub" data-i18n="snacktask_tagline">Focus & Level Up: Gamified Productivity Assistant</p>
-                    </div>
-                </div>
-                <div class="modal-body-text">
-                    <h4 data-i18n="modal_key_features">Key Features</h4>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_1">Gamified Task Engine: Earn XP points, level up, and build productivity streaks as you complete daily goals.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_2">Pomodoro Focus Sprints: Manage your deep work sessions with customizable focus timers.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_3">Snack & Badge System: Unlock fun badges, avatars, and rewards for milestone accomplishments.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_4">Clean & Lightning Fast: Zero friction, minimalist layout focused purely on your goals.</span></li>
-                    </ul>
-                    <div class="modal-store-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.alyainteractive.snacktask" target="_blank" rel="noopener" class="btn-store active-store">
-                            <i class="fa-brands fa-google-play"></i> Google Play Store
-                        </a>
-                        <a href="https://apps.apple.com/tr/app/snacktask/id6790440627" target="_blank" rel="noopener" class="btn-store active-store">
-                            <i class="fa-brands fa-apple"></i> Apple App Store
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <div id="dynamic-modal-body"></div>
         </div>
     </div>
 
-    <!-- Custom i18n & Core JS -->
+    <!-- Auto-Synced Catalog Data, i18n & Core JS -->
+    <script src="data/apps-data.js" defer></script>
     <script src="i18n.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="catalog.js" defer></script>
 </body>
 </html>
