@@ -1,6 +1,6 @@
 {
   "studioName": "Alya Interactive",
-  "lastSyncedAt": "2026-12-09T15:09:03.766Z",
+  "lastSyncedAt": "2026-12-09T15:44:20.399Z",
   "policyLastUpdated": "December 9, 2026",
   "policyLastUpdatedTr": "9 Aralık 2026",
   "developer": {
@@ -17,7 +17,7 @@
       "categoryLabelTr": "Uyku & Akıllı Teknoloji",
       "categoryBadgeClass": "",
       "i18nPrefix": "hushguard",
-      "hasCustomCover": true,
+      "hasCustomCover": false,
       "tagline": "Smart Noise Masking & Baby Sleep Assistant",
       "summary": "An intelligent assistant that detects sudden ambient sound changes in real-time and triggers soothing lullabies & white noise to protect your baby's sleep.",
       "chips": [
@@ -56,7 +56,7 @@
         }
       ],
       "icon": "assets/images/hushguard_icon.png",
-      "cover": "assets/images/hushguard_mockup.png",
+      "cover": "assets/store/hushguard/screenshot-1.jpg",
       "screenshots": [
         "assets/store/hushguard/screenshot-1.jpg",
         "assets/store/hushguard/screenshot-2.jpg",
@@ -188,7 +188,7 @@
       "categoryLabelTr": "Üretkenlik",
       "categoryBadgeClass": "accent-green",
       "i18nPrefix": "snacktask",
-      "hasCustomCover": true,
+      "hasCustomCover": false,
       "tagline": "Focus & Level Up: Gamified Productivity Assistant",
       "summary": "Transform daily tasks and focus sprints into engaging micro-missions, earn experience points, unlock achievement badges, and level up daily productivity.",
       "chips": [
@@ -227,7 +227,7 @@
         }
       ],
       "icon": "assets/images/snacktask_icon.png",
-      "cover": "assets/images/snacktask_mockup.png",
+      "cover": "assets/store/snacktask/screenshot-1.jpg",
       "screenshots": [
         "assets/store/snacktask/screenshot-1.jpg",
         "assets/store/snacktask/screenshot-2.jpg",

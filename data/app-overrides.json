@@ -15,7 +15,6 @@
       "tagline": "Smart Noise Masking & Baby Sleep Assistant",
       "summary": "An intelligent assistant that detects sudden ambient sound changes in real-time and triggers soothing lullabies & white noise to protect your baby's sleep.",
       "icon": "assets/images/hushguard_icon.png",
-      "cover": "assets/images/hushguard_mockup.png",
       "chips": [
         { "icon": "fa-solid fa-wave-square", "label": "Noise Metering", "i18n": "chip_noise" },
         { "icon": "fa-solid fa-moon", "label": "Auto Masking", "i18n": "chip_masking" },
@@ -46,7 +45,6 @@
       "tagline": "Focus & Level Up: Gamified Productivity Assistant",
       "summary": "Transform daily tasks and focus sprints into engaging micro-missions, earn experience points, unlock achievement badges, and level up daily productivity.",
       "icon": "assets/images/snacktask_icon.png",
-      "cover": "assets/images/snacktask_mockup.png",
       "chips": [
         { "icon": "fa-solid fa-gamepad", "label": "Gamified XP", "i18n": "chip_xp" },
         { "icon": "fa-solid fa-stopwatch", "label": "Focus Timer", "i18n": "chip_timer" },
