@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://immakagan.github.io/alyainteractive.github.io/">
     <meta property="og:image" content="assets/images/hushguard_mockup.png">
-    <meta name="theme-color" content="#0d0f17">
+    <meta name="theme-color" content="#FAF9F5">
     <!-- Favicon / Browser Tab Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
@@ -20,10 +20,10 @@
 
     <title>Alya Interactive | Mobile App & Digital Experience Studio</title>
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans, IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -32,13 +32,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Background Animated Gradient Orbs -->
-    <div class="gradient-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-    
     <!-- Header / Navbar -->
     <header class="navbar-header" id="navbar">
         <div class="nav-container">
@@ -79,12 +72,39 @@
                     </div>
                 </div>
 
+                <a href="#contact" class="nav-cta-outline" data-i18n="nav_contact">Contact</a>
+                <a href="apps.html" class="nav-cta-solid hide-mobile">
+                    <span data-i18n="nav_apps">Products</span>
+                </a>
+
                 <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle Navigation Menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
     </header>
+
+    <!-- Editorial Sub-Navigation Strip -->
+    <div class="subnav-strip">
+        <div class="subnav-container">
+            <div class="subnav-breadcrumb">
+                <span>Studio</span>
+                <span class="crumb-sep">/</span>
+                <span class="crumb-current">Alya Interactive</span>
+            </div>
+            <div class="subnav-meta">
+                <span>FLUTTER</span>
+                <span>·</span>
+                <span>iOS &amp; ANDROID</span>
+                <span>·</span>
+                <span>PRIVACY-FIRST</span>
+            </div>
+            <a href="apps.html" class="subnav-link">
+                <span data-i18n="directory_tag">APP DIRECTORY</span>
+                <i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i>
+            </a>
+        </div>
+    </div>
 
     <main>
         <!-- Hero Section -->
@@ -103,37 +123,135 @@
                 <div class="hero-cta-group">
                     <a href="#apps" class="btn-primary" id="btn-explore-apps">
                         <span data-i18n="btn_explore">Explore Applications</span>
-                        <i class="fa-solid fa-arrow-down"></i>
+                        <i class="fa-solid fa-arrow-down" style="font-size: 0.8rem;"></i>
                     </a>
                     <a href="#contact" class="btn-secondary" id="btn-hero-contact">
                         <span data-i18n="btn_contact">Get in Touch</span>
                     </a>
                 </div>
-                
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">2+</span>
-                        <span class="stat-label" data-i18n="stat_apps">Active Flagship Apps</span>
+            </div>
+
+            <!-- Signature Editorial Studio Showcase Frame -->
+            <div class="studio-showcase" aria-label="Alya Interactive Studio Showcase">
+                <div class="showcase-grid">
+                    <!-- Left Dark Ink Panels -->
+                    <div class="showcase-sidebar">
+                        <div class="ink-panel">
+                            <div class="ink-panel-label">
+                                <span data-i18n="vision_tag">OUR VISION</span>
+                                <span class="mono-dot">● STUDIO</span>
+                            </div>
+                            <p class="ink-panel-copy" data-i18n="vision_sub">
+                                Striving for precision in every line of code and every pixel of design.
+                            </p>
+                        </div>
+
+                        <div class="ink-panel">
+                            <div class="ink-panel-label">
+                                <span data-i18n="portfolio_title">Featured Applications</span>
+                                <span class="mono-dot">LIVE</span>
+                            </div>
+                            <div class="ink-connector-list">
+                                <button type="button" class="ink-connector-btn" onclick="openModal('hushguard')">
+                                    <span class="ink-connector-left">
+                                        <picture>
+                                            <source srcset="assets/images/hushguard_icon.webp" type="image/webp">
+                                            <img src="assets/images/hushguard_icon.png" alt="HushGuard" class="ink-connector-icon" width="26" height="26" decoding="async">
+                                        </picture>
+                                        <span class="ink-connector-name">HushGuard</span>
+                                    </span>
+                                    <span class="ink-connector-ver">v1.20</span>
+                                </button>
+                                <button type="button" class="ink-connector-btn" onclick="openModal('snacktask')">
+                                    <span class="ink-connector-left">
+                                        <picture>
+                                            <source srcset="assets/images/snacktask_icon.webp" type="image/webp">
+                                            <img src="assets/images/snacktask_icon.png" alt="SnackTask" class="ink-connector-icon" width="26" height="26" decoding="async">
+                                        </picture>
+                                        <span class="ink-connector-name">SnackTask</span>
+                                    </span>
+                                    <span class="ink-connector-ver">v1.0</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label" data-i18n="stat_original">Original & Privacy-First</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number">Flutter</span>
-                        <span class="stat-label" data-i18n="stat_power">Multiplatform Power</span>
+
+                    <!-- Right Crisp Paper Proof Sheet -->
+                    <div class="proof-sheet">
+                        <div class="proof-sheet-header">
+                            <span>PROOF SHEET — ALYA INTERACTIVE STUDIO</span>
+                            <span>2026</span>
+                        </div>
+
+                        <div class="proof-cards-grid">
+                            <!-- Specimen 01 -->
+                            <div class="proof-card-wrap">
+                                <div class="proof-card">
+                                    <div class="proof-card-top">
+                                        <span>ALYA</span>
+                                        <span>RELEASES</span>
+                                    </div>
+                                    <div>
+                                        <div class="proof-stat-big">2+</div>
+                                        <div class="proof-mini-bars" aria-hidden="true">
+                                            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                                            <span class="clay"></span><span class="clay"></span><span></span><span></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof-card-desc" data-i18n="stat_apps">Active Flagship Apps</p>
+                                </div>
+                                <div class="proof-caption">[ 01 — PORTFOLIO ]</div>
+                            </div>
+
+                            <!-- Specimen 02 (Featured Slate Card) -->
+                            <div class="proof-card-wrap">
+                                <div class="proof-card featured-slate">
+                                    <div class="proof-card-top">
+                                        <span>PRIVACY</span>
+                                        <span>ON-DEVICE</span>
+                                    </div>
+                                    <div class="proof-card-center">
+                                        <span class="proof-stat-pill">100%</span>
+                                        <span class="proof-stat-pill" data-i18n="p4_title">Privacy First</span>
+                                    </div>
+                                    <p class="proof-card-desc" data-i18n="stat_original">Original &amp; Privacy-First</p>
+                                </div>
+                                <div class="proof-caption">[ 02 — ARCHITECTURE ]</div>
+                            </div>
+
+                            <!-- Specimen 03 -->
+                            <div class="proof-card-wrap">
+                                <div class="proof-card">
+                                    <div class="proof-card-top">
+                                        <span>ENGINE</span>
+                                        <span>60 FPS</span>
+                                    </div>
+                                    <div>
+                                        <div class="proof-stat-big" style="color: #141413; font-size: 1.85rem;">Flutter</div>
+                                        <div class="proof-mini-bars" aria-hidden="true">
+                                            <span class="clay"></span><span class="clay"></span><span class="clay"></span><span class="clay"></span>
+                                            <span class="clay"></span><span class="clay"></span><span class="on"></span><span class="on"></span>
+                                        </div>
+                                    </div>
+                                    <p class="proof-card-desc" data-i18n="stat_power">Multiplatform Power</p>
+                                </div>
+                                <div class="proof-caption">[ 03 — RUNTIME ]</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <div class="section-divider"><hr></div>
+
         <!-- Apps Section -->
         <section class="apps-section" id="apps">
             <div class="section-header">
-                <span class="section-tag" data-i18n="portfolio_tag">OUR PORTFOLIO</span>
-                <h2 class="section-title" data-i18n="portfolio_title">Featured Applications</h2>
+                <div class="section-header-left">
+                    <span class="section-tag" data-i18n="portfolio_tag">OUR PORTFOLIO</span>
+                    <h2 class="section-title" data-i18n="portfolio_title">Featured Applications</h2>
+                </div>
                 <p class="section-description" data-i18n="portfolio_sub">Discover our intuitive, beautiful, and solution-driven mobile applications.</p>
             </div>
 
@@ -145,7 +263,7 @@
                             <source srcset="assets/images/hushguard_mockup.webp" type="image/webp">
                             <img src="assets/images/hushguard_mockup.png" alt="HushGuard Smart Noise Masking Assistant" loading="lazy" decoding="async" width="900" height="900">
                         </picture>
-                        <div class="app-badge" data-i18n="badge_sleep">Sleep & Smart Tech</div>
+                        <div class="app-badge" data-i18n="badge_sleep">Sleep &amp; Smart Tech</div>
                     </div>
                     <div class="app-card-body">
                         <div class="app-title-row">
@@ -158,9 +276,9 @@
                             </div>
                             <span class="app-version">v1.20</span>
                         </div>
-                        <p class="app-tagline" data-i18n="hushguard_tagline">Smart Noise Masking & Baby Sleep Assistant</p>
+                        <p class="app-tagline" data-i18n="hushguard_tagline">Smart Noise Masking &amp; Baby Sleep Assistant</p>
                         <p class="app-summary" data-i18n="hushguard_summary">
-                            An intelligent assistant that detects sudden ambient sound changes in real-time and triggers soothing lullabies & white noise to protect your baby's sleep.
+                            An intelligent assistant that detects sudden ambient sound changes in real-time and triggers soothing lullabies &amp; white noise to protect your baby's sleep.
                         </p>
                         
                         <div class="app-features-chips">
@@ -185,7 +303,7 @@
                             <source srcset="assets/images/snacktask_mockup.webp" type="image/webp">
                             <img src="assets/images/snacktask_mockup.png" alt="SnackTask Gamified Task & Focus Booster" loading="lazy" decoding="async" width="900" height="900">
                         </picture>
-                        <div class="app-badge accent-green" data-i18n="badge_prod">Productivity & Game</div>
+                        <div class="app-badge accent-green" data-i18n="badge_prod">Productivity &amp; Game</div>
                     </div>
                     <div class="app-card-body">
                         <div class="app-title-row">
@@ -198,7 +316,7 @@
                             </div>
                             <span class="app-version">v1.0</span>
                         </div>
-                        <p class="app-tagline" data-i18n="snacktask_tagline">Focus & Level Up: Gamified Productivity Assistant</p>
+                        <p class="app-tagline" data-i18n="snacktask_tagline">Focus &amp; Level Up: Gamified Productivity Assistant</p>
                         <p class="app-summary" data-i18n="snacktask_summary">
                             Transform daily tasks and focus sprints into engaging micro-missions, earn experience points, unlock achievement badges, and level up daily productivity.
                         </p>
@@ -219,9 +337,9 @@
                 </article>
             </div>
 
-            <!-- View All Applications Button for Future Expansion -->
+            <!-- View All Applications Button -->
             <div class="view-all-apps-wrapper">
-                <a href="apps.html" class="btn-primary btn-all-apps" id="btn-view-all-apps">
+                <a href="apps.html" class="btn-secondary btn-all-apps" id="btn-view-all-apps">
                     <i class="fa-solid fa-border-all"></i>
                     <span data-i18n="btn_view_all">View Full App Directory</span>
                     <i class="fa-solid fa-arrow-right"></i>
@@ -239,35 +357,51 @@
             </div>
         </section>
 
+        <div class="section-divider"><hr></div>
+
         <!-- Philosophy Section -->
         <section class="philosophy-section" id="philosophy">
             <div class="section-header">
-                <span class="section-tag" data-i18n="vision_tag">OUR VISION</span>
-                <h2 class="section-title" data-i18n="vision_title">Minimalism Meets Engineering</h2>
+                <div class="section-header-left">
+                    <span class="section-tag" data-i18n="vision_tag">OUR VISION</span>
+                    <h2 class="section-title" data-i18n="vision_title">Minimalism Meets Engineering</h2>
+                </div>
                 <p class="section-description" data-i18n="vision_sub">Striving for precision in every line of code and every pixel of design.</p>
             </div>
 
             <div class="pillars-grid">
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <h3 data-i18n="p1_title">Sleek & Minimalist</h3>
+                    <div class="pillar-top">
+                        <div class="pillar-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <span class="pillar-num">01</span>
+                    </div>
+                    <h3 data-i18n="p1_title">Sleek &amp; Minimalist</h3>
                     <p data-i18n="p1_desc">Clutter-free, hyper-intuitive user interfaces designed to delight without friction.</p>
                 </div>
 
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fa-solid fa-gears"></i></div>
+                    <div class="pillar-top">
+                        <div class="pillar-icon"><i class="fa-solid fa-gears"></i></div>
+                        <span class="pillar-num">02</span>
+                    </div>
                     <h3 data-i18n="p2_title">Smart Automation</h3>
                     <p data-i18n="p2_desc">Background algorithms executing with precision to anticipate and serve user needs.</p>
                 </div>
 
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="pillar-top">
+                        <div class="pillar-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <span class="pillar-num">03</span>
+                    </div>
                     <h3 data-i18n="p3_title">High Performance</h3>
                     <p data-i18n="p3_desc">Engineered with Flutter for 60 FPS smooth animations and battery-friendly execution.</p>
                 </div>
 
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="pillar-top">
+                        <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span class="pillar-num">04</span>
+                    </div>
                     <h3 data-i18n="p4_title">Privacy First</h3>
                     <p data-i18n="p4_desc">User data integrity is paramount. Local on-device processing guarantees privacy.</p>
                 </div>
@@ -328,23 +462,25 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
-            <div class="footer-brand">
-                <div class="brand-logo">
-                    <picture>
-                        <source srcset="assets/images/logo.webp" type="image/webp">
-                        <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img" width="300" height="300" decoding="async">
-                    </picture>
-                    <span class="logo-text">Alya<span class="highlight">Interactive</span></span>
+            <div class="footer-top-row">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <picture>
+                            <source srcset="assets/images/logo.webp" type="image/webp">
+                            <img src="assets/images/logo.png" alt="Alya Interactive Logo" class="brand-logo-img" width="300" height="300" decoding="async">
+                        </picture>
+                        <span class="logo-text">Alya<span class="highlight">Interactive</span></span>
+                    </div>
+                    <p data-i18n="footer_tagline">Minimalist &amp; intelligent mobile software solutions.</p>
                 </div>
-                <p data-i18n="footer_tagline">Minimalist & intelligent mobile software solutions.</p>
-            </div>
-            
-            <div class="footer-links">
-                <a href="#hero" data-i18n="nav_home">Home</a>
-                <a href="#apps" data-i18n="nav_apps">Products</a>
-                <a href="#philosophy" data-i18n="nav_philosophy">Vision</a>
-                <a href="#contact" data-i18n="nav_contact">Contact</a>
-                <a href="privacy-policy.html" data-i18n="footer_privacy">Privacy Policy</a>
+                
+                <div class="footer-links">
+                    <a href="#hero" data-i18n="nav_home">Home</a>
+                    <a href="#apps" data-i18n="nav_apps">Products</a>
+                    <a href="#philosophy" data-i18n="nav_philosophy">Vision</a>
+                    <a href="#contact" data-i18n="nav_contact">Contact</a>
+                    <a href="privacy-policy.html" data-i18n="footer_privacy">Privacy Policy</a>
+                </div>
             </div>
 
             <div class="footer-bottom">
@@ -368,9 +504,9 @@
                         <img src="assets/images/hushguard_mockup.png" alt="HushGuard Screenshot" class="modal-img" width="900" height="900" loading="lazy" decoding="async">
                     </picture>
                     <div>
-                        <span class="modal-tag" data-i18n="badge_sleep">Sleep & Smart Tech</span>
+                        <span class="modal-tag" data-i18n="badge_sleep">Sleep &amp; Smart Tech</span>
                         <h2>HushGuard</h2>
-                        <p class="modal-sub" data-i18n="hushguard_tagline">Smart Noise Masking & Baby Sleep Assistant</p>
+                        <p class="modal-sub" data-i18n="hushguard_tagline">Smart Noise Masking &amp; Baby Sleep Assistant</p>
                     </div>
                 </div>
                 <div class="modal-body-text">
@@ -399,9 +535,9 @@
                         <img src="assets/images/snacktask_mockup.png" alt="SnackTask Screenshot" class="modal-img" width="900" height="900" loading="lazy" decoding="async">
                     </picture>
                     <div>
-                        <span class="modal-tag" data-i18n="badge_prod">Productivity & Game</span>
+                        <span class="modal-tag" data-i18n="badge_prod">Productivity &amp; Game</span>
                         <h2>SnackTask</h2>
-                        <p class="modal-sub" data-i18n="snacktask_tagline">Focus & Level Up: Gamified Productivity Assistant</p>
+                        <p class="modal-sub" data-i18n="snacktask_tagline">Focus &amp; Level Up: Gamified Productivity Assistant</p>
                     </div>
                 </div>
                 <div class="modal-body-text">
@@ -409,8 +545,8 @@
                     <ul>
                         <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_1">Gamified Task Engine: Earn XP points, level up, and build productivity streaks as you complete daily goals.</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_2">Pomodoro Focus Sprints: Manage your deep work sessions with customizable focus timers.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_3">Snack & Badge System: Unlock fun badges, avatars, and rewards for milestone accomplishments.</span></li>
-                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_4">Clean & Lightning Fast: Zero friction, minimalist layout focused purely on your goals.</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_3">Snack &amp; Badge System: Unlock fun badges, avatars, and rewards for milestone accomplishments.</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="st_feat_4">Clean &amp; Lightning Fast: Zero friction, minimalist layout focused purely on your goals.</span></li>
                     </ul>
                     <div class="modal-store-buttons">
                         <a href="https://play.google.com/store/apps/details?id=com.alyainteractive.snacktask" target="_blank" rel="noopener" class="btn-store active-store">
