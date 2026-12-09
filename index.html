@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=20261209c">
+    <link rel="stylesheet" href="style.css?v=20261209d">
 </head>
 <body>
     <!-- Header / Navbar -->
@@ -89,7 +89,7 @@
     <div class="subnav-strip">
         <div class="subnav-container">
             <div class="subnav-breadcrumb">
-                <span>Studio</span>
+                <span data-i18n="sub_studio">Studio</span>
                 <span class="crumb-sep">/</span>
                 <span class="crumb-current">Alya Interactive</span>
             </div>
@@ -176,7 +176,7 @@
                     <!-- Right Crisp Paper Proof Sheet -->
                     <div class="proof-sheet">
                         <div class="proof-sheet-header">
-                            <span>PROOF SHEET — ALYA INTERACTIVE STUDIO</span>
+                            <span data-i18n="proof_header">PROOF SHEET — ALYA INTERACTIVE STUDIO</span>
                             <span>2026</span>
                         </div>
 
@@ -197,7 +197,7 @@
                                     </div>
                                     <p class="proof-card-desc" data-i18n="stat_apps">Active Flagship Apps</p>
                                 </div>
-                                <div class="proof-caption">[ 01 — PORTFOLIO ]</div>
+                                <div class="proof-caption" data-i18n="proof_c1">[ 01 — PORTFOLIO ]</div>
                             </div>
 
                             <!-- Specimen 02 (Featured Slate Card) -->
@@ -213,7 +213,7 @@
                                     </div>
                                     <p class="proof-card-desc" data-i18n="stat_original">Original &amp; Privacy-First</p>
                                 </div>
-                                <div class="proof-caption">[ 02 — ARCHITECTURE ]</div>
+                                <div class="proof-caption" data-i18n="proof_c2">[ 02 — ARCHITECTURE ]</div>
                             </div>
 
                             <!-- Specimen 03 -->
@@ -232,7 +232,7 @@
                                     </div>
                                     <p class="proof-card-desc" data-i18n="stat_power">Multiplatform Power</p>
                                 </div>
-                                <div class="proof-caption">[ 03 — RUNTIME ]</div>
+                                <div class="proof-caption" data-i18n="proof_c3">[ 03 — RUNTIME ]</div>
                             </div>
                         </div>
                     </div>
@@ -412,7 +412,7 @@
                         </a>
                         <div class="supply-window-foot">
                             <span>ETSY.COM/SHOP/ALYASUPPLY</span>
-                            <span class="live-tag">● ACTIVE SHOP</span>
+                            <span class="live-tag" data-i18n="supply_active_shop">● ACTIVE SHOP</span>
                         </div>
                     </div>
                 </div>
@@ -535,15 +535,15 @@
                     <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
                         <div class="form-group">
                             <label for="contact-name" data-i18n="lbl_name">Your Name / Organization</label>
-                            <input type="text" id="contact-name" placeholder="e.g. Alex Morgan" required>
+                            <input type="text" id="contact-name" placeholder="e.g. Alex Morgan" data-i18n-ph="ph_name" required>
                         </div>
                         <div class="form-group">
                             <label for="contact-email" data-i18n="lbl_email">Email Address</label>
-                            <input type="email" id="contact-email" placeholder="alex@example.com" required>
+                            <input type="email" id="contact-email" placeholder="alex@example.com" data-i18n-ph="ph_email" required>
                         </div>
                         <div class="form-group">
                             <label for="contact-message" data-i18n="lbl_message">Your Message</label>
-                            <textarea id="contact-message" rows="4" placeholder="Tell us about your project or inquiry..." required></textarea>
+                            <textarea id="contact-message" rows="4" placeholder="Tell us about your project or inquiry..." data-i18n-ph="ph_message" required></textarea>
                         </div>
                         <button type="submit" class="btn-primary btn-block" id="btn-send-message">
                             <span data-i18n="btn_send">Send Message</span>
@@ -612,9 +612,9 @@
     </div>
 
     <!-- Auto-Synced Catalog Data, i18n & Core JS -->
-    <script src="data/apps-data.js?v=20261209b" defer></script>
-    <script src="i18n.js?v=20261209b" defer></script>
-    <script src="script.js?v=20261209b" defer></script>
-    <script src="catalog.js?v=20261209b" defer></script>
+    <script src="data/apps-data.js?v=20261209d" defer></script>
+    <script src="i18n.js?v=20261209d" defer></script>
+    <script src="script.js?v=20261209d" defer></script>
+    <script src="catalog.js?v=20261209d" defer></script>
 </body>
 </html>
