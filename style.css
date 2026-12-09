@@ -1000,7 +1000,7 @@ button {
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Auto-Generated Studio Mockup Stage for newly synced store apps */
+/* Auto-Generated Studio Mockup Stage — Sleek Full-Body Floating iPhones */
 .auto-mockup-stage {
     position: relative;
     width: 100%;
@@ -1010,9 +1010,9 @@ button {
     background: radial-gradient(circle at 75% 20%, rgba(125, 200, 250, 0.34), transparent 55%),
                 linear-gradient(145deg, #0D1B2E 0%, #162E4D 55%, #1E446E 100%);
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    padding: 16px 16px 0;
+    padding: 14px 18px;
 }
 
 .auto-mockup-stage::before {
@@ -1033,32 +1033,66 @@ button {
     position: relative;
     z-index: 1;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
     height: 100%;
     width: 100%;
 }
 
 .mockup-phone-frame {
     position: relative;
-    height: 94%;
-    aspect-ratio: 9 / 19.2;
-    background: #0B0F17;
-    border-radius: 22px 22px 0 0;
-    padding: 6px 6px 0;
-    border: 2px solid rgba(255, 255, 255, 0.22);
-    border-bottom: none;
-    box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.45);
+    height: 162px;
+    aspect-ratio: 9 / 19.5;
+    background: #0A0E16;
+    border-radius: 18px;
+    padding: 4px;
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 14px 30px rgba(4, 10, 22, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     overflow: hidden;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     flex-shrink: 0;
 }
 
+/* Subtle iPhone Dynamic Island */
+.mockup-phone-frame::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28%;
+    height: 5px;
+    border-radius: 999px;
+    background: #080B12;
+    z-index: 2;
+    pointer-events: none;
+}
+
 .mockup-phone-frame.secondary {
-    height: 82%;
-    opacity: 0.88;
-    transform: translateY(8px);
+    height: 142px;
+    opacity: 0.9;
+    transform: translateY(4px);
+}
+
+/* Proportionally sized iPhones on Homepage Featured 2-Card Showcase */
+.apps-grid.featured-grid .mockup-phone-frame {
+    height: 244px;
+    border-radius: 24px;
+    padding: 5px;
+}
+
+.apps-grid.featured-grid .mockup-phone-frame::after {
+    top: 9px;
+    height: 6px;
+}
+
+.apps-grid.featured-grid .mockup-phone-frame.secondary {
+    height: 214px;
+}
+
+.apps-grid.featured-grid .mockup-phone-frame img {
+    border-radius: 19px;
 }
 
 .app-card:hover .mockup-phone-frame.primary {
@@ -1066,7 +1100,7 @@ button {
 }
 
 .app-card:hover .mockup-phone-frame.secondary {
-    transform: translateY(2px);
+    transform: translateY(0);
 }
 
 .mockup-phone-frame img {
@@ -1074,7 +1108,7 @@ button {
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    border-radius: 16px 16px 0 0;
+    border-radius: 14px;
     display: block;
 }
 
