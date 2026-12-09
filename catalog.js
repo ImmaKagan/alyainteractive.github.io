@@ -176,7 +176,110 @@
         }
     };
 
+    const GITHUB_RAW_CONFIG_URL =
+        'https://raw.githubusercontent.com/ImmaKagan/alyainteractive.github.io/main/data/site-config.json';
+
     let activeModalSlug = null;
+    let siteConfig = {
+        featuredSlugs: ['hushguard', 'snacktask'],
+        hiddenSlugs: [],
+        social: {
+            instagram: 'https://www.instagram.com/alyainteractive/',
+            email: 'alyainteractive@gmail.com'
+        }
+    };
+
+    function loadLocalPreviewConfig() {
+        try {
+            const raw = localStorage.getItem('alya_site_config_preview');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.featuredSlugs)) {
+                    siteConfig = { ...siteConfig, ...parsed };
+                }
+            }
+        } catch {
+            // ignore corrupt preview storage
+        }
+    }
+
+    async function fetchLiveSiteConfig() {
+        const isGithubPages = /github\.io$/i.test(window.location.hostname);
+        const isHttp = window.location.protocol.startsWith('http');
+        const urls = [];
+        if (isGithubPages) {
+            urls.push(`${GITHUB_RAW_CONFIG_URL}?t=${Date.now()}`);
+        }
+        if (isHttp) {
+            urls.push(`data/site-config.json?t=${Date.now()}`);
+        }
+
+        for (const url of urls) {
+            try {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) continue;
+                const data = await res.json();
+                if (data && Array.isArray(data.featuredSlugs)) {
+                    // On non-preview or when remote is newer than local preview, adopt remote config
+                    const previewRaw = localStorage.getItem('alya_site_config_preview');
+                    let useRemote = true;
+                    if (previewRaw) {
+                        try {
+                            const prev = JSON.parse(previewRaw);
+                            if (prev.updatedAt && data.updatedAt && prev.updatedAt > data.updatedAt) {
+                                useRemote = false;
+                            }
+                        } catch {
+                            // ignore
+                        }
+                    }
+                    if (useRemote) {
+                        siteConfig = { ...siteConfig, ...data };
+                        renderAll();
+                    }
+                    return;
+                }
+            } catch {
+                // try next URL
+            }
+        }
+    }
+
+    function getVisibleApps(catalog) {
+        const hidden = new Set(siteConfig.hiddenSlugs || []);
+        return (catalog.apps || []).filter((a) => !hidden.has(a.slug));
+    }
+
+    function getFeaturedTwoApps(catalog) {
+        const visible = getVisibleApps(catalog);
+        const chosen = [];
+        for (const slug of siteConfig.featuredSlugs || []) {
+            const found = visible.find((a) => a.slug === slug);
+            if (found && !chosen.includes(found)) chosen.push(found);
+            if (chosen.length === 2) break;
+        }
+        // Fill up to 2 if fewer than 2 matched
+        for (const app of visible) {
+            if (chosen.length >= 2) break;
+            if (!chosen.includes(app)) chosen.push(app);
+        }
+        return chosen.slice(0, 2);
+    }
+
+    function applySocialConfig() {
+        const insta = siteConfig.social?.instagram;
+        const email = siteConfig.social?.email;
+        if (insta) {
+            document.querySelectorAll('a[href*="instagram.com"]').forEach((a) => {
+                a.href = insta;
+            });
+        }
+        if (email) {
+            document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+                a.href = `mailto:${email}`;
+            });
+        }
+    }
 
     function getCurrentLang() {
         return localStorage.getItem('alya_lang') || document.documentElement.lang || 'en';
@@ -319,9 +422,10 @@
     }
 
     function renderShowcase(catalog) {
+        const visibleApps = getVisibleApps(catalog);
         const connectorList = document.getElementById('showcase-connector-list');
-        if (connectorList && catalog.apps.length > 0) {
-            connectorList.innerHTML = catalog.apps
+        if (connectorList && visibleApps.length > 0) {
+            connectorList.innerHTML = visibleApps
                 .map((app) => {
                     const loc = getLocalizedApp(app);
                     return `
@@ -338,27 +442,29 @@
         }
 
         const countEl = document.getElementById('showcase-app-count');
-        if (countEl && catalog.apps.length > 0) {
-            countEl.textContent = `${catalog.apps.length}`;
+        if (countEl && visibleApps.length > 0) {
+            countEl.textContent = `${visibleApps.length}`;
         }
     }
 
     function renderHomeApps(catalog) {
         const grid = document.getElementById('featured-apps-grid');
         if (!grid || !catalog.apps.length) return;
-        grid.innerHTML = catalog.apps.map(renderAppCard).join('');
+        const featuredTwo = getFeaturedTwoApps(catalog);
+        grid.innerHTML = featuredTwo.map(renderAppCard).join('');
     }
 
     function renderDirectory(catalog) {
         const grid = document.getElementById('full-apps-grid');
         if (!grid || !catalog.apps.length) return;
+        const visibleApps = getVisibleApps(catalog);
 
-        grid.innerHTML = catalog.apps.map(renderAppCard).join('');
+        grid.innerHTML = visibleApps.map(renderAppCard).join('');
 
         const filterPills = document.getElementById('filter-pills');
         if (filterPills) {
             const seen = new Map();
-            for (const app of catalog.apps) {
+            for (const app of visibleApps) {
                 if (!seen.has(app.categoryKey)) {
                     seen.set(app.categoryKey, app);
                 }
@@ -563,6 +669,7 @@
         renderHomeApps(catalog);
         renderDirectory(catalog);
         renderPrivacyPolicy(catalog);
+        applySocialConfig();
 
         if (activeModalSlug) {
             const modal = document.getElementById('app-modal');
@@ -607,7 +714,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        loadLocalPreviewConfig();
         hookLanguageSwitcher();
         renderAll();
+        fetchLiveSiteConfig();
     });
 })();
