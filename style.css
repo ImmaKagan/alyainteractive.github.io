@@ -1471,14 +1471,42 @@ button {
     gap: 12px;
 }
 
+.supply-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.supply-logo-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #3898EC 0%, #1D6FA8 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(56, 152, 236, 0.3);
+    flex-shrink: 0;
+}
+
 .supply-module-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 14px;
+    padding: 13px 15px;
     background: var(--bg-paper);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-sm);
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.supply-module-row:hover {
+    border-color: var(--accent-clay);
+    transform: translateX(3px);
+    box-shadow: 0 6px 18px rgba(13, 23, 38, 0.08);
 }
 
 .supply-module-icon {
