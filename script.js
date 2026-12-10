@@ -222,16 +222,15 @@ function handleFormSubmit(event) {
         btnSend.innerHTML = `<span data-i18n="btn_send">${originalBtnText}</span> <i class="fa-solid fa-paper-plane"></i>`;
     }
 
-    // Optimistic UX: FormSubmit delivers SMTP synchronously (5-10s), so confirm cleanly after 1.2s while keepalive finishes delivery
-    const optimisticTimer = setTimeout(showSuccess, 1200);
+    // Optimistic UX: FormSubmit SMTP takes 5-10s; show crisp confirmation after 1.5s while standard fetch finishes delivery
+    const optimisticTimer = setTimeout(showSuccess, 1500);
 
     fetch('https://formsubmit.co/ajax/alyainteractive@gmail.com', {
         method: 'POST',
         headers: {
             'Accept': 'application/json'
         },
-        body: formData,
-        keepalive: true
+        body: formData
     })
     .then(async (response) => {
         const data = await response.json().catch(() => ({}));
