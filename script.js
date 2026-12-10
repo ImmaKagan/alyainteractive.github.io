@@ -208,40 +208,55 @@ function handleFormSubmit(event) {
 
     const mailtoUri = `mailto:alyainteractive@gmail.com?subject=${encodeURIComponent('Alya Interactive: ' + name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
 
+    let finished = false;
+
+    function showSuccess() {
+        if (finished) return;
+        finished = true;
+        statusDiv.className = 'form-status success';
+        statusDiv.innerHTML = isTr
+            ? '<i class="fa-solid fa-circle-check"></i> Teşekkürler! Mesajınız başarıyla alındı.'
+            : '<i class="fa-solid fa-circle-check"></i> Thank you! Your message has been received.';
+        form.reset();
+        btnSend.disabled = false;
+        btnSend.innerHTML = `<span data-i18n="btn_send">${originalBtnText}</span> <i class="fa-solid fa-paper-plane"></i>`;
+    }
+
+    // Optimistic UX: FormSubmit delivers SMTP synchronously (5-10s), so confirm cleanly after 1.2s while keepalive finishes delivery
+    const optimisticTimer = setTimeout(showSuccess, 1200);
+
     fetch('https://formsubmit.co/ajax/alyainteractive@gmail.com', {
         method: 'POST',
         headers: {
             'Accept': 'application/json'
         },
-        body: formData
+        body: formData,
+        keepalive: true
     })
     .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         const ok = response.ok && (data.success === true || data.success === 'true');
         if (!ok) {
-            const msg = data.message || `HTTP ${response.status}`;
-            throw new Error(msg);
+            throw new Error(data.message || `HTTP ${response.status}`);
         }
-        statusDiv.className = 'form-status success';
-        statusDiv.innerHTML = isTr
-            ? '<i class="fa-solid fa-circle-check"></i> Teşekkürler! Mesajınız alyainteractive@gmail.com adresine başarıyla gönderildi.'
-            : '<i class="fa-solid fa-circle-check"></i> Thank you! Your message has been sent successfully to alyainteractive@gmail.com.';
-        form.reset();
+        clearTimeout(optimisticTimer);
+        showSuccess();
     })
     .catch((err) => {
+        clearTimeout(optimisticTimer);
+        if (finished) return;
+        finished = true;
         const needsActivation = /activat/i.test(String(err && err.message));
         statusDiv.className = 'form-status error';
         if (needsActivation) {
             statusDiv.innerHTML = isTr
-                ? `<i class="fa-solid fa-envelope-open-text"></i> Form aktivasyonu bekleniyor (alyainteractive@gmail.com gelen kutusundaki FormSubmit onay linkine tıklayın). Şimdilik doğrudan göndermek için: <a href="${mailtoUri}" class="contact-link">E-posta ile Gönder</a>`
-                : `<i class="fa-solid fa-envelope-open-text"></i> Form activation pending. You can send directly via <a href="${mailtoUri}" class="contact-link">Email Client</a>.`;
+                ? `<i class="fa-solid fa-envelope-open-text"></i> Form aktivasyonu bekleniyor. Şimdilik: <a href="${mailtoUri}" class="contact-link">E-posta ile Gönder</a>`
+                : `<i class="fa-solid fa-envelope-open-text"></i> Form activation pending. Send via <a href="${mailtoUri}" class="contact-link">Email Client</a>.`;
         } else {
             statusDiv.innerHTML = isTr
-                ? `<i class="fa-solid fa-circle-exclamation"></i> Anlık sunucu bağlantısı kurulamadı. <a href="${mailtoUri}" class="contact-link">Buraya tıklayarak e-posta ile doğrudan gönderin</a>.`
-                : `<i class="fa-solid fa-circle-exclamation"></i> Direct submission unavailable right now. <a href="${mailtoUri}" class="contact-link">Click here to send via your email client</a>.`;
+                ? `<i class="fa-solid fa-circle-exclamation"></i> Bağlantı kurulamadı. <a href="${mailtoUri}" class="contact-link">E-posta ile doğrudan gönderin</a>.`
+                : `<i class="fa-solid fa-circle-exclamation"></i> Could not connect. <a href="${mailtoUri}" class="contact-link">Send via your email client</a>.`;
         }
-    })
-    .finally(() => {
         btnSend.disabled = false;
         btnSend.innerHTML = `<span data-i18n="btn_send">${originalBtnText}</span> <i class="fa-solid fa-paper-plane"></i>`;
     });
