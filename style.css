@@ -516,8 +516,24 @@ button {
 }
 
 .gradient-text {
+    position: relative;
+    display: inline-block;
     font-style: italic;
     color: var(--accent-clay-dark);
+    padding-bottom: 0.08em;
+}
+
+.hero-title .gradient-text::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: -0.06em;
+    height: 0.24em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 22' preserveAspectRatio='none'%3E%3Cpath d='M4 15.5C58 7.5 142 5.2 256 12.2' stroke='%233898EC' stroke-width='3.4' stroke-linecap='round' fill='none' opacity='0.88'/%3E%3Cpath d='M18 19C82 13.8 168 12.6 244 16.4' stroke='%231D6FA8' stroke-width='1.5' stroke-linecap='round' fill='none' opacity='0.45'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
 }
 
 .hero-subtitle {
