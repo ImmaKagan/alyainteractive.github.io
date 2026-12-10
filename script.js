@@ -171,8 +171,91 @@ function handleFormSubmit(event) {
 
     if (!statusDiv || !btnSend || !form) return;
 
+    const formMsgs = {
+        en: {
+            fill: 'Please fill in all fields.',
+            sending: 'Sending...',
+            ok: 'Thank you! Your message has been received.',
+            act: 'Form activation pending. Send via',
+            err: 'Could not connect.',
+            mail: 'Send via Email'
+        },
+        tr: {
+            fill: 'Lütfen tüm alanları doldurun.',
+            sending: 'Gönderiliyor...',
+            ok: 'Teşekkürler! Mesajınız başarıyla alındı.',
+            act: 'Form aktivasyonu bekleniyor. Şimdilik:',
+            err: 'Bağlantı kurulamadı.',
+            mail: 'E-posta ile Gönder'
+        },
+        es: {
+            fill: 'Por favor, completa todos los campos.',
+            sending: 'Enviando...',
+            ok: '¡Gracias! Hemos recibido tu mensaje.',
+            act: 'Activación pendiente. Enviar por',
+            err: 'No se pudo conectar.',
+            mail: 'Enviar por correo'
+        },
+        de: {
+            fill: 'Bitte füllen Sie alle Felder aus.',
+            sending: 'Wird gesendet...',
+            ok: 'Vielen Dank! Ihre Nachricht wurde empfangen.',
+            act: 'Aktivierung ausstehend.',
+            err: 'Verbindung fehlgeschlagen.',
+            mail: 'Per E-Mail senden'
+        },
+        fr: {
+            fill: 'Veuillez remplir tous les champs.',
+            sending: 'Envoi en cours...',
+            ok: 'Merci ! Votre message a bien été reçu.',
+            act: 'Activation en attente.',
+            err: 'Connexion impossible.',
+            mail: 'Envoyer par e-mail'
+        },
+        it: {
+            fill: 'Compila tutti i campi.',
+            sending: 'Invio in corso...',
+            ok: 'Grazie! Il tuo messaggio è stato ricevuto.',
+            act: 'Attivazione in attesa.',
+            err: 'Connessione non riuscita.',
+            mail: 'Invia via email'
+        },
+        pt: {
+            fill: 'Por favor, preencha todos os campos.',
+            sending: 'Enviando...',
+            ok: 'Obrigado! Sua mensagem foi recebida.',
+            act: 'Ativação pendente.',
+            err: 'Não foi possível conectar.',
+            mail: 'Enviar por e-mail'
+        },
+        ja: {
+            fill: 'すべての項目をご入力ください。',
+            sending: '送信中...',
+            ok: 'ありがとうございます！メッセージを受け付けました。',
+            act: 'フォーム有効化待ちです。',
+            err: '接続できませんでした。',
+            mail: 'メールで送信'
+        },
+        ko: {
+            fill: '모든 항목을 입력해 주세요.',
+            sending: '전송 중...',
+            ok: '감사합니다! 메시지가 접수되었습니다.',
+            act: '폼 활성화 대기 중입니다.',
+            err: '연결할 수 없습니다.',
+            mail: '이메일로 보내기'
+        },
+        zh: {
+            fill: '请填写所有字段。',
+            sending: '发送中...',
+            ok: '感谢您！我们已收到您的消息。',
+            act: '表单正在等待激活。',
+            err: '无法连接服务器。',
+            mail: '通过邮件发送'
+        }
+    };
+
     const lang = localStorage.getItem('alya_lang') || document.documentElement.lang || 'en';
-    const isTr = lang === 'tr';
+    const msg = formMsgs[lang] || formMsgs.en;
 
     const name = nameInput ? nameInput.value.trim() : '';
     const email = emailInput ? emailInput.value.trim() : '';
@@ -180,9 +263,7 @@ function handleFormSubmit(event) {
 
     if (!name || !email || !message) {
         statusDiv.className = 'form-status error';
-        statusDiv.innerHTML = isTr
-            ? '<i class="fa-solid fa-circle-exclamation"></i> Lütfen tüm alanları doldurun.'
-            : '<i class="fa-solid fa-circle-exclamation"></i> Please fill in all fields.';
+        statusDiv.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${msg.fill}`;
         return;
     }
 
@@ -190,11 +271,10 @@ function handleFormSubmit(event) {
         window.alyaTrack('clk_contact_submit');
     }
 
-    const originalBtnText = (typeof translations !== 'undefined' && translations[lang]?.btn_send)
-        || (isTr ? 'Gönder' : 'Send Message');
+    const originalBtnText = (typeof translations !== 'undefined' && translations[lang]?.btn_send) || 'Send Message';
 
     btnSend.disabled = true;
-    btnSend.innerHTML = `<span>${isTr ? 'Gönderiliyor...' : 'Sending...'}</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+    btnSend.innerHTML = `<span>${msg.sending}</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
     statusDiv.className = 'form-status';
     statusDiv.innerHTML = '';
 
@@ -214,9 +294,7 @@ function handleFormSubmit(event) {
         if (finished) return;
         finished = true;
         statusDiv.className = 'form-status success';
-        statusDiv.innerHTML = isTr
-            ? '<i class="fa-solid fa-circle-check"></i> Teşekkürler! Mesajınız başarıyla alındı.'
-            : '<i class="fa-solid fa-circle-check"></i> Thank you! Your message has been received.';
+        statusDiv.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${msg.ok}`;
         form.reset();
         btnSend.disabled = false;
         btnSend.innerHTML = `<span data-i18n="btn_send">${originalBtnText}</span> <i class="fa-solid fa-paper-plane"></i>`;
@@ -247,15 +325,8 @@ function handleFormSubmit(event) {
         finished = true;
         const needsActivation = /activat/i.test(String(err && err.message));
         statusDiv.className = 'form-status error';
-        if (needsActivation) {
-            statusDiv.innerHTML = isTr
-                ? `<i class="fa-solid fa-envelope-open-text"></i> Form aktivasyonu bekleniyor. Şimdilik: <a href="${mailtoUri}" class="contact-link">E-posta ile Gönder</a>`
-                : `<i class="fa-solid fa-envelope-open-text"></i> Form activation pending. Send via <a href="${mailtoUri}" class="contact-link">Email Client</a>.`;
-        } else {
-            statusDiv.innerHTML = isTr
-                ? `<i class="fa-solid fa-circle-exclamation"></i> Bağlantı kurulamadı. <a href="${mailtoUri}" class="contact-link">E-posta ile doğrudan gönderin</a>.`
-                : `<i class="fa-solid fa-circle-exclamation"></i> Could not connect. <a href="${mailtoUri}" class="contact-link">Send via your email client</a>.`;
-        }
+        const prefix = needsActivation ? msg.act : msg.err;
+        statusDiv.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${prefix} <a href="${mailtoUri}" class="contact-link">${msg.mail}</a>`;
         btnSend.disabled = false;
         btnSend.innerHTML = `<span data-i18n="btn_send">${originalBtnText}</span> <i class="fa-solid fa-paper-plane"></i>`;
     });

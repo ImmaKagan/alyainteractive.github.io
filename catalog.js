@@ -335,14 +335,183 @@
         return window.ALYA_CATALOG || { apps: [] };
     }
 
+    // Full 10-language localized copy for auto-synced apps (ES, DE, FR, IT, PT, JA, KO, ZH; EN/TR come live from stores)
+    const appMultiLocales = {
+        'weari-ai': {
+            es: {
+                tagline: 'Probador Virtual con IA',
+                summary: 'Transforma tu forma de vestir con Weari AI: tu estilista personal con IA, armario digital inteligente y probador virtual fotorrealista.',
+                features: [
+                    { text: 'Probador Virtual IA (VTON): Crea tu gemelo digital y prueba prendas y conjuntos completos en tu propia foto.' },
+                    { text: 'Planificador Diario según el Clima: Combinaciones personalizadas según el tiempo local y tu agenda.' },
+                    { text: 'Estilista IA 24/7 (Alya): Consejos instantáneos de combinación, armonía de color y armario cápsula.' },
+                    { text: 'Analítica de Armario: Controla el valor de tu ropa y aprovecha al máximo cada prenda.' }
+                ]
+            },
+            de: {
+                tagline: 'Virtuelle KI-Anprobe',
+                summary: 'Entdecke Mode neu mit Weari AI — dein persönlicher KI-Stylist, smarter digitaler Kleiderschrank und fotorealistisches Virtual-Try-On-Studio.',
+                features: [
+                    { text: 'Realistische KI-Anprobe (VTON): Erstelle deinen digitalen Zwilling und probiere Outfits direkt an deinem Foto an.' },
+                    { text: 'Wetterbasierter Outfit-Planer: Tägliche Outfit-Vorschläge passend zu Wetter und Kalender.' },
+                    { text: '24/7 KI-Stylistin (Alya): Sofortige Farbharmonie-Tipps und Capsule-Wardrobe-Beratung.' },
+                    { text: 'Kleiderschrank-Analyse: Behalte Nutzung und Wert jedes Kleidungsstücks im Blick.' }
+                ]
+            },
+            fr: {
+                tagline: 'Essayage Virtuel par IA',
+                summary: 'Transformez votre style avec Weari AI — votre styliste IA personnel, garde-robe numérique intelligente et studio d’essayage virtuel photoréaliste.',
+                features: [
+                    { text: 'Essayage Virtuel IA (VTON) : Créez votre jumeau numérique et essayez des tenues complètes sur votre photo.' },
+                    { text: 'Planificateur Météo Quotidien : Des tenues adaptées à la météo locale et à votre agenda.' },
+                    { text: 'Styliste IA 24/7 (Alya) : Conseils instantanés d’harmonie des couleurs et garde-robe capsule.' },
+                    { text: 'Analyse de Garde-Robe : Suivez l’utilisation et la valeur de chaque vêtement.' }
+                ]
+            },
+            it: {
+                tagline: 'Prova Virtuale con IA',
+                summary: 'Trasforma il tuo stile con Weari AI: il tuo stylist personale con IA, guardaroba digitale intelligente e studio di prova virtuale fotorealistico.',
+                features: [
+                    { text: 'Prova Virtuale IA (VTON): Crea il tuo gemello digitale e prova capi e outfit completi sulla tua foto.' },
+                    { text: 'Pianificatore Meteo Quotidiano: Abbinamenti personalizzati in base al meteo e ai tuoi impegni.' },
+                    { text: 'Stylist IA 24/7 (Alya): Consigli immediati su abbinamenti, colori e guardaroba capsula.' },
+                    { text: 'Analisi del Guardaroba: Monitora utilizzi e valore di ogni capo.' }
+                ]
+            },
+            pt: {
+                tagline: 'Provador Virtual com IA',
+                summary: 'Transforme seu jeito de se vestir com o Weari AI — seu estilista pessoal com IA, guarda-roupa digital inteligente e provador virtual fotorrealista.',
+                features: [
+                    { text: 'Provador Virtual IA (VTON): Crie seu gêmeo digital e experimente looks completos na sua própria foto.' },
+                    { text: 'Planejador Diário com Clima: Sugestões de looks alinhadas ao clima local e à sua rotina.' },
+                    { text: 'Estilista IA 24/7 (Alya): Dicas instantâneas de cores, combinações e guarda-roupa cápsula.' },
+                    { text: 'Análise do Guarda-Roupas: Acompanhe o uso e valorize cada peça que você tem.' }
+                ]
+            },
+            ja: {
+                tagline: 'AIバーチャル試着スタジオ',
+                summary: 'Weari AIは、パーソナルAIスタイリスト、スマートデジタルクローゼット、フォトリアルなバーチャル試着を備えたファッションアプリです。',
+                features: [
+                    { text: 'リアルなAIバーチャル試着：自分の写真でトップスやドレス、全身コーデを瞬時に試着。' },
+                    { text: '天気連動コーデプランナー：現地の天気と予定に合わせた毎日のコーディネートを提案。' },
+                    { text: '24時間AIスタイリスト（Alya）：配色アドバイスやカプセルワードローブ相談に即応答。' },
+                    { text: 'ワードローブ分析：着用回数やコスパを可視化し、手持ちの服を最大限に活用。' }
+                ]
+            },
+            ko: {
+                tagline: 'AI 가상 피팅 스튜디오',
+                summary: 'Weari AI는 개인 AI 스타일리스트, 스마트 디지털 옷장, 사실적인 가상 피팅을 제공하는 패션 스타일링 앱입니다.',
+                features: [
+                    { text: '사실적인 AI 가상 피팅(VTON): 내 사진으로 상의, 원피스, 전체 코디를 즉시 입어보기.' },
+                    { text: '날씨 맞춤 데일리 코디: 현지 날씨와 일정에 맞춘 매일의 스타일 추천.' },
+                    { text: '24시간 AI 스타일리스트(Alya): 컬러 매치와 캡슐 옷장 조언을 언제든 채팅으로.' },
+                    { text: '옷장 애널리틱스: 착용 횟수와 활용도를 추적해 모든 옷을 스마트하게 관리.' }
+                ]
+            },
+            zh: {
+                tagline: 'AI 虚拟试穿工作室',
+                summary: 'Weari AI 是您的私人 AI 时尚造型师、智能数字衣橱与照片级虚拟试穿应用，让每日穿搭更轻松。',
+                features: [
+                    { text: '逼真 AI 虚拟试穿（VTON）：生成数字分身，在自己的照片上即时试穿整套服装。' },
+                    { text: '天气智能穿搭规划：根据当地天气与日程推荐每日个性化造型。' },
+                    { text: '24/7 私人 AI 造型师（Alya）：随时获取配色建议与胶囊衣橱搭配灵感。' },
+                    { text: '衣橱数据分析：记录穿着频率与单次穿着成本，充分利用每件衣物。' }
+                ]
+            }
+        },
+        'cut-a-boo': {
+            es: {
+                tagline: '¡Corta y Sorpréndete!',
+                summary: '¿Listo para poner a prueba tu lógica y reflejos? Sumérgete en un satisfactorio juego de rompecabezas físico donde tu dedo es la espada.',
+                features: [
+                    { text: 'Desafía tu lógica y reflejos en niveles creativos basados en física.' },
+                    { text: 'Corta madera, elimina barreras y usa la gravedad para guiar la bola a la meta.' },
+                    { text: 'Controles táctiles fluidos con una experiencia minimalista y adictiva.' },
+                    { text: 'Cada nivel presenta un nuevo reto que exige mente ágil y pulso firme.' }
+                ]
+            },
+            de: {
+                tagline: 'Schneiden & Staunen!',
+                summary: 'Bereit für Logik und Reflexe? Tauche ein in ein fesselndes Physik-Puzzlespiel, bei dem dein Finger zur Klinge wird.',
+                features: [
+                    { text: 'Teste Logik und Reflexe in kreativen Physik-Levels.' },
+                    { text: 'Schneide Holz, löse Barrieren und nutze die Schwerkraft bis ins Ziel.' },
+                    { text: 'Direkte, flüssige Touch-Steuerung mit klarem Spielgefühl.' },
+                    { text: 'Jedes Level bringt eine neue, überraschende Herausforderung.' }
+                ]
+            },
+            fr: {
+                tagline: 'Tranchez et Surprenez !',
+                summary: 'Prêt à tester votre logique et vos réflexes ? Plongez dans un puzzle physique satisfaisant où votre doigt devient la lame.',
+                features: [
+                    { text: 'Mettez votre logique et vos réflexes à l’épreuve dans des niveaux créatifs.' },
+                    { text: 'Coupez le bois, libérez les obstacles et utilisez la gravité vers la victoire.' },
+                    { text: 'Commandes tactiles fluides et sensation de découpe ultra-satisfaisante.' },
+                    { text: 'Chaque niveau propose un nouveau défi d’adresse et de réflexion.' }
+                ]
+            },
+            it: {
+                tagline: 'Taglia e Sorprenditi!',
+                summary: 'Pronto a mettere alla prova logica e riflessi? Immergiti in un coinvolgente puzzle fisico in cui il tuo dito diventa la lama.',
+                features: [
+                    { text: 'Metti alla prova logica e riflessi con livelli creativi basati sulla fisica.' },
+                    { text: 'Taglia il legno, supera gli ostacoli e sfrutta la gravità verso la vittoria.' },
+                    { text: 'Controlli touch fluidi e gameplay immediato e appagante.' },
+                    { text: 'Ogni livello offre una nuova sfida di precisione e ingegno.' }
+                ]
+            },
+            pt: {
+                tagline: 'Corte e Surpreenda-se!',
+                summary: 'Pronto para testar sua lógica e reflexos? Mergulhe em um quebra-cabeça físico envolvente onde seu dedo vira a espada.',
+                features: [
+                    { text: 'Desafie sua lógica e reflexos em fases criativas de física.' },
+                    { text: 'Corte madeira, libere barreiras e use a gravidade até a vitória.' },
+                    { text: 'Controles táteis precisos e experiência leve e divertida.' },
+                    { text: 'Cada fase traz um novo desafio de raciocínio e destreza.' }
+                ]
+            },
+            ja: {
+                tagline: '切って驚く物理パズル！',
+                summary: '論理力と反射神経を試そう！指先が剣になる爽快な物理パズルゲーム「Cut-a-Boo!」。',
+                features: [
+                    { text: '論理と反射神経を鍛えるクリエイティブな物理パズルステージ。' },
+                    { text: '木を切り、障害物を外し、重力を活かしてボールをゴールへ導こう。' },
+                    { text: '直感的で気持ちいいスワイプ操作と軽快なゲームプレイ。' },
+                    { text: 'ステージごとに新しいギミックとひらめきの楽しさが登場。' }
+                ]
+            },
+            ko: {
+                tagline: '자르고 놀라는 물리 퍼즐!',
+                summary: '논리력과 반사신경을 시험해보세요! 손가락이 검이 되는 짜릿한 물리 퍼즐 게임 Cut-a-Boo!.',
+                features: [
+                    { text: '논리력과 순발력을 자극하는 창의적인 물리 기반 스테이지.' },
+                    { text: '나무를 자르고 장애물을 치워 중력으로 공을 목표 지점까지 안내하세요.' },
+                    { text: '부드러운 터치 조작과 깔끔하고 몰입감 있는 플레이.' },
+                    { text: '매 레벨마다 새로운 기믹과 도전이 기다립니다.' }
+                ]
+            },
+            zh: {
+                tagline: '切割与惊喜物理益智！',
+                summary: '准备好考验逻辑与反应了吗？进入 Cut-a-Boo!，让你的手指化作利刃，体验畅快的物理切割益智乐趣。',
+                features: [
+                    { text: '充满创意的物理关卡，全面考验逻辑思维与反应速度。' },
+                    { text: '切开木块、清除障碍，巧妙利用重力引导小球到达终点。' },
+                    { text: '流畅直觉的触控手势与爽快的切割手感。' },
+                    { text: '每一关都有全新机关，带来不断升级的解谜挑战。' }
+                ]
+            }
+        }
+    };
+
     function getLocalizedApp(app) {
         const lang = getCurrentLang();
+        const extraLoc = appMultiLocales[app.slug] && appMultiLocales[app.slug][lang];
         const loc = (app.locales && (app.locales[lang] || app.locales.en)) || {};
         return {
-            name: loc.name || app.name,
-            tagline: loc.tagline || app.tagline,
-            summary: loc.summary || app.summary,
-            features: loc.features || app.features || [],
+            name: (extraLoc && extraLoc.name) || loc.name || app.name,
+            tagline: (extraLoc && extraLoc.tagline) || loc.tagline || app.tagline,
+            summary: (extraLoc && extraLoc.summary) || loc.summary || app.summary,
+            features: (extraLoc && extraLoc.features) || loc.features || app.features || [],
             privacy: loc.privacy || app.privacy || { title: app.name, bullets: [] }
         };
     }
@@ -479,11 +648,38 @@
         }
     }
 
+    function renderProductOverview(catalog) {
+        const container = document.getElementById('studio-product-overview');
+        if (!container || !catalog.apps.length) return;
+        const visibleApps = getVisibleApps(catalog);
+
+        container.innerHTML = visibleApps
+            .map((app) => {
+                const loc = getLocalizedApp(app);
+                const summaryI18n = app.i18nPrefix ? ` data-i18n="${escapeHtml(app.i18nPrefix)}_summary"` : '';
+                const plat = (app.platforms || []).join(' · ') || 'Mobile';
+                return `
+                    <button type="button" class="overview-item-btn" onclick="openModal('${escapeHtml(app.slug)}')">
+                        <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(loc.name)}" class="overview-item-icon" loading="lazy" decoding="async">
+                        <div class="overview-item-body">
+                            <div class="overview-item-top">
+                                <strong>${escapeHtml(loc.name)}</strong>
+                                <span class="overview-item-platforms">${escapeHtml(plat)}</span>
+                            </div>
+                            <p class="overview-item-desc"${summaryI18n}>${escapeHtml(loc.summary)}</p>
+                        </div>
+                    </button>
+                `;
+            })
+            .join('');
+    }
+
     function renderHomeApps(catalog) {
         const grid = document.getElementById('featured-apps-grid');
         if (!grid || !catalog.apps.length) return;
         const featuredTwo = getFeaturedTwoApps(catalog);
         grid.innerHTML = featuredTwo.map(renderAppCard).join('');
+        renderProductOverview(catalog);
     }
 
     function renderDirectory(catalog) {
