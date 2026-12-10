@@ -648,30 +648,97 @@
         }
     }
 
-    function renderProductOverview(catalog) {
-        const container = document.getElementById('studio-product-overview');
-        if (!container || !catalog.apps.length) return;
+    const visionSentenceTemplates = {
+        en: {
+            prefix: 'Our growing portfolio spans ',
+            join: ', ',
+            lastJoin: ', and ',
+            suffix: ' — alongside desktop tools from AlyaSupply — all built with clean engineering, refined design, and on-device privacy.'
+        },
+        tr: {
+            prefix: 'Büyüyen ürün portföyümüz; ',
+            join: ', ',
+            lastJoin: ' ve ',
+            suffix: ' uygulamalarından AlyaSupply masaüstü araçlarına kadar her üründe temiz mühendislik, rafine tasarım ve cihaz içi gizlilik DNA\'sını taşır.'
+        },
+        es: {
+            prefix: 'Nuestro portafolio en crecimiento abarca ',
+            join: ', ',
+            lastJoin: ' y ',
+            suffix: ' — junto a las herramientas de escritorio de AlyaSupply — unidos por una ingeniería limpia, diseño cuidado y respeto por la privacidad.'
+        },
+        de: {
+            prefix: 'Unser wachsendes Portfolio umfasst ',
+            join: ', ',
+            lastJoin: ' und ',
+            suffix: ' — ergänzt durch Desktop-Tools von AlyaSupply — vereint durch saubere Technik, klares Design und lokalen Datenschutz.'
+        },
+        fr: {
+            prefix: 'Notre portefeuille en pleine croissance réunit ',
+            join: ', ',
+            lastJoin: ' et ',
+            suffix: ' — ainsi que les outils bureau d’AlyaSupply — tous portés par une ingénierie propre, un design soigné et le respect de la vie privée.'
+        },
+        it: {
+            prefix: 'Il nostro portfolio in crescita include ',
+            join: ', ',
+            lastJoin: ' e ',
+            suffix: ' — insieme agli strumenti desktop di AlyaSupply — uniti da ingegneria pulita, design curato e rispetto per la privacy.'
+        },
+        pt: {
+            prefix: 'Nosso portfólio em expansão reúne ',
+            join: ', ',
+            lastJoin: ' e ',
+            suffix: ' — além das ferramentas desktop da AlyaSupply — todos unidos por engenharia limpa, design refinado e privacidade.'
+        },
+        ja: {
+            prefix: '私たちのポートフォリオは、',
+            join: '、',
+            lastJoin: '、そして',
+            suffix: 'に加え、AlyaSupplyのデスクトップツールまで広がり、すべてにクリーンな技術・洗練されたUI・プライバシー尊重のDNAが息づいています。'
+        },
+        ko: {
+            prefix: '성장하는 우리의 포트폴리오는 ',
+            join: ', ',
+            lastJoin: ' 그리고 ',
+            suffix: '부터 AlyaSupply 데스크톱 도구까지 이어지며, 모든 제품이 깔끔한 엔지니어링과 프라이버시 존중의 DNA를 공유합니다.'
+        },
+        zh: {
+            prefix: '我们不断成长的产品矩阵涵盖 ',
+            join: '、',
+            lastJoin: ' 以及 ',
+            suffix: '，并延伸至 AlyaSupply 桌面工具，每一款都秉持扎实工程、精致设计与端侧隐私理念。'
+        }
+    };
+
+    function renderDynamicVisionProducts(catalog) {
+        const el = document.getElementById('dynamic-brand-story-products');
+        if (!el || !catalog.apps || !catalog.apps.length) return;
+
+        const lang = getCurrentLang();
+        const tpl = visionSentenceTemplates[lang] || visionSentenceTemplates.en;
         const visibleApps = getVisibleApps(catalog);
 
-        container.innerHTML = visibleApps
-            .map((app) => {
-                const loc = getLocalizedApp(app);
-                const summaryI18n = app.i18nPrefix ? ` data-i18n="${escapeHtml(app.i18nPrefix)}_summary"` : '';
-                const plat = (app.platforms || []).join(' · ') || 'Mobile';
-                return `
-                    <button type="button" class="overview-item-btn" onclick="openModal('${escapeHtml(app.slug)}')">
-                        <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(loc.name)}" class="overview-item-icon" loading="lazy" decoding="async">
-                        <div class="overview-item-body">
-                            <div class="overview-item-top">
-                                <strong>${escapeHtml(loc.name)}</strong>
-                                <span class="overview-item-platforms">${escapeHtml(plat)}</span>
-                            </div>
-                            <p class="overview-item-desc"${summaryI18n}>${escapeHtml(loc.summary)}</p>
-                        </div>
-                    </button>
-                `;
-            })
-            .join('');
+        const phrases = visibleApps.map((app) => {
+            const loc = getLocalizedApp(app);
+            // Use localized tagline from i18n.js for flagship apps if available
+            let tagline = loc.tagline;
+            if (app.i18nPrefix && typeof translations !== 'undefined') {
+                const key = `${app.i18nPrefix}_tagline`;
+                tagline = (translations[lang] && translations[lang][key]) || (translations.en && translations.en[key]) || tagline;
+            }
+            const shortName = loc.name.split(':')[0].trim();
+            return `${shortName} (${tagline})`;
+        });
+
+        let listText = '';
+        if (phrases.length === 1) {
+            listText = phrases[0];
+        } else if (phrases.length > 1) {
+            listText = `${phrases.slice(0, -1).join(tpl.join)}${tpl.lastJoin}${phrases[phrases.length - 1]}`;
+        }
+
+        el.textContent = `${tpl.prefix}${listText}${tpl.suffix}`;
     }
 
     function renderHomeApps(catalog) {
@@ -679,7 +746,7 @@
         if (!grid || !catalog.apps.length) return;
         const featuredTwo = getFeaturedTwoApps(catalog);
         grid.innerHTML = featuredTwo.map(renderAppCard).join('');
-        renderProductOverview(catalog);
+        renderDynamicVisionProducts(catalog);
     }
 
     function renderDirectory(catalog) {
@@ -909,6 +976,7 @@
         }
 
         applyStaticI18nOnly();
+        renderDynamicVisionProducts(catalog);
     }
 
     window.openModal = function (appSlug) {
