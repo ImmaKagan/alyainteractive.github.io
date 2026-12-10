@@ -1901,10 +1901,16 @@ button {
 .form-status {
     font-size: 0.88rem;
     min-height: 20px;
+    line-height: 1.55;
 }
 
 .form-status.success {
-    color: var(--accent-sage);
+    color: #15803D;
+    font-weight: 500;
+}
+
+.form-status.error {
+    color: #B91C1C;
     font-weight: 500;
 }
 

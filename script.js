@@ -159,57 +159,90 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// 5. Contact Form Submission Handler (FormSubmit API + Mailto Fallback)
+// 5. Contact Form Submission Handler (FormSubmit AJAX with FormData + Reliable Error/Mailto Fallback)
 function handleFormSubmit(event) {
     event.preventDefault();
+    const form = document.getElementById('contact-form');
     const nameInput = document.getElementById('contact-name');
     const emailInput = document.getElementById('contact-email');
     const messageInput = document.getElementById('contact-message');
     const statusDiv = document.getElementById('form-status');
     const btnSend = document.getElementById('btn-send-message');
 
-    if (!statusDiv || !btnSend) return;
+    if (!statusDiv || !btnSend || !form) return;
+
+    const lang = localStorage.getItem('alya_lang') || document.documentElement.lang || 'en';
+    const isTr = lang === 'tr';
 
     const name = nameInput ? nameInput.value.trim() : '';
     const email = emailInput ? emailInput.value.trim() : '';
     const message = messageInput ? messageInput.value.trim() : '';
 
+    if (!name || !email || !message) {
+        statusDiv.className = 'form-status error';
+        statusDiv.innerHTML = isTr
+            ? '<i class="fa-solid fa-circle-exclamation"></i> Lütfen tüm alanları doldurun.'
+            : '<i class="fa-solid fa-circle-exclamation"></i> Please fill in all fields.';
+        return;
+    }
+
+    if (typeof window.alyaTrack === 'function') {
+        window.alyaTrack('clk_contact_submit');
+    }
+
+    const originalBtnText = (typeof translations !== 'undefined' && translations[lang]?.btn_send)
+        || (isTr ? 'Gönder' : 'Send Message');
+
     btnSend.disabled = true;
-    btnSend.innerHTML = `<span>Sending...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+    btnSend.innerHTML = `<span>${isTr ? 'Gönderiliyor...' : 'Sending...'}</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+    statusDiv.className = 'form-status';
+    statusDiv.innerHTML = '';
+
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('message', message);
+    formData.append('_subject', `New Inquiry from ${name} via Alya Interactive Website`);
+    formData.append('_captcha', 'false');
+    formData.append('_template', 'table');
+
+    const mailtoUri = `mailto:alyainteractive@gmail.com?subject=${encodeURIComponent('Alya Interactive: ' + name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
 
     fetch('https://formsubmit.co/ajax/alyainteractive@gmail.com', {
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json',
             'Accept': 'application/json'
         },
-        body: JSON.stringify({
-            name: name,
-            email: email,
-            message: message,
-            _subject: `New Inquiry from ${name} via Alya Interactive Website`,
-            _captcha: "false",
-            _template: "table"
-        })
+        body: formData
     })
-    .then(response => response.json())
-    .then(data => {
+    .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        const ok = response.ok && (data.success === true || data.success === 'true');
+        if (!ok) {
+            const msg = data.message || `HTTP ${response.status}`;
+            throw new Error(msg);
+        }
         statusDiv.className = 'form-status success';
-        statusDiv.innerHTML = '<i class="fa-solid fa-circle-check"></i> Thank you! Your message has been sent successfully to alyainteractive@gmail.com.';
-        document.getElementById('contact-form').reset();
+        statusDiv.innerHTML = isTr
+            ? '<i class="fa-solid fa-circle-check"></i> Teşekkürler! Mesajınız alyainteractive@gmail.com adresine başarıyla gönderildi.'
+            : '<i class="fa-solid fa-circle-check"></i> Thank you! Your message has been sent successfully to alyainteractive@gmail.com.';
+        form.reset();
     })
-    .catch(error => {
-        // Fallback to mailto link if API fails
-        const mailtoUri = `mailto:alyainteractive@gmail.com?subject=${encodeURIComponent('Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
-        window.location.href = mailtoUri;
-        statusDiv.className = 'form-status success';
-        statusDiv.innerHTML = '<i class="fa-solid fa-circle-check"></i> Opening your email client to send message...';
+    .catch((err) => {
+        const needsActivation = /activat/i.test(String(err && err.message));
+        statusDiv.className = 'form-status error';
+        if (needsActivation) {
+            statusDiv.innerHTML = isTr
+                ? `<i class="fa-solid fa-envelope-open-text"></i> Form aktivasyonu bekleniyor (alyainteractive@gmail.com gelen kutusundaki FormSubmit onay linkine tıklayın). Şimdilik doğrudan göndermek için: <a href="${mailtoUri}" class="contact-link">E-posta ile Gönder</a>`
+                : `<i class="fa-solid fa-envelope-open-text"></i> Form activation pending. You can send directly via <a href="${mailtoUri}" class="contact-link">Email Client</a>.`;
+        } else {
+            statusDiv.innerHTML = isTr
+                ? `<i class="fa-solid fa-circle-exclamation"></i> Anlık sunucu bağlantısı kurulamadı. <a href="${mailtoUri}" class="contact-link">Buraya tıklayarak e-posta ile doğrudan gönderin</a>.`
+                : `<i class="fa-solid fa-circle-exclamation"></i> Direct submission unavailable right now. <a href="${mailtoUri}" class="contact-link">Click here to send via your email client</a>.`;
+        }
     })
     .finally(() => {
         btnSend.disabled = false;
-        btnSend.innerHTML = `<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>`;
-        setTimeout(() => {
-            statusDiv.innerHTML = '';
-        }, 6000);
+        btnSend.innerHTML = `<span data-i18n="btn_send">${originalBtnText}</span> <i class="fa-solid fa-paper-plane"></i>`;
     });
 }

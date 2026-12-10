@@ -178,6 +178,8 @@
 
     const GITHUB_RAW_CONFIG_URL =
         'https://raw.githubusercontent.com/ImmaKagan/alyainteractive.github.io/main/data/site-config.json';
+    const GITHUB_RAW_CATALOG_URL =
+        'https://raw.githubusercontent.com/ImmaKagan/alyainteractive.github.io/main/data/apps.json';
 
     let activeModalSlug = null;
     let siteConfig = {
@@ -200,6 +202,36 @@
             }
         } catch {
             // ignore corrupt preview storage
+        }
+    }
+
+    async function fetchLiveCatalog() {
+        const isGithubPages = /github\.io$/i.test(window.location.hostname);
+        const isHttp = window.location.protocol.startsWith('http');
+        const urls = [];
+        if (isGithubPages) {
+            urls.push(`${GITHUB_RAW_CATALOG_URL}?t=${Date.now()}`);
+        }
+        if (isHttp) {
+            urls.push(`data/apps.json?t=${Date.now()}`);
+        }
+
+        for (const url of urls) {
+            try {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) continue;
+                const data = await res.json();
+                if (data && Array.isArray(data.apps) && data.apps.length > 0) {
+                    const currentSynced = window.ALYA_CATALOG?.lastSyncedAt || '';
+                    if (!currentSynced || data.lastSyncedAt !== currentSynced || data.apps.length !== (window.ALYA_CATALOG?.apps?.length || 0)) {
+                        window.ALYA_CATALOG = data;
+                        renderAll();
+                    }
+                    return;
+                }
+            } catch {
+                // try next URL
+            }
         }
     }
 
@@ -693,6 +725,9 @@
         if (!app) return;
 
         activeModalSlug = appSlug;
+        if (typeof window.alyaTrack === 'function') {
+            window.alyaTrack(`clk_app_${appSlug}`);
+        }
         dynamicContainer.innerHTML = buildModalBody(app);
         applyStaticI18nOnly();
 
@@ -718,5 +753,6 @@
         hookLanguageSwitcher();
         renderAll();
         fetchLiveSiteConfig();
+        fetchLiveCatalog();
     });
 })();
